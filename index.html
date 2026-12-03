@@ -1,0 +1,3241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universidad Agraria del Ecuador - Ingeniería Económica</title>
+
+    <style>
+        :root {
+            --bg-interactivo: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            --cristal-bg: rgba(255, 255, 255, 0.58);
+            --cristal-borde: rgba(255, 255, 255, 0.75);
+            --texto-brillante: #0f172a;
+            --texto-atenuado: #475569;
+            --gradiente-premium: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --gradiente-hover: linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #db2777 100%);
+            --sombra-sofisticada: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+            --borde-sutil: 1px solid rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            display: flex;
+            background: var(--bg-interactivo);
+            min-height: 100vh;
+            color: var(--texto-brillante);
+            overflow-x: hidden;
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 310px;
+            background: var(--cristal-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: var(--borde-sutil);
+            padding: 32px 22px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--sombra-sofisticada);
+            flex-shrink: 0;
+        }
+
+        .logo {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: var(--borde-sutil);
+        }
+
+        .logo h2 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: var(--gradiente-premium);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo small {
+            display: block;
+            margin-top: 4px;
+            color: var(--texto-atenuado);
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+        }
+
+        .menu h4 {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #64748b;
+            margin: 20px 0 10px 8px;
+            font-weight: 800;
+        }
+
+        button.btn-semana {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 16px;
+            color: var(--texto-atenuado);
+            background: rgba(255, 255, 255, 0.55);
+            margin-top: 7px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            text-align: left;
+        }
+
+        button.btn-semana:hover {
+            background: rgba(255, 255, 255, 0.95);
+            color: #0f172a;
+            transform: translateX(4px);
+            border-color: rgba(168, 85, 247, 0.35);
+        }
+
+        button.btn-semana .badge-sem {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.12);
+            color: #4f46e5;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+
+        .activo {
+            background: var(--gradiente-premium) !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            box-shadow: 0 10px 20px -5px rgba(168, 85, 247, 0.35);
+            border: none !important;
+        }
+
+        .activo .badge-sem {
+            background: rgba(255, 255, 255, 0.25) !important;
+            color: #ffffff !important;
+        }
+
+        .modulo-inactivo {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* === CONTENEDOR PRINCIPAL === */
+        .main {
+            flex: 1;
+            padding: 45px 50px;
+            max-width: 1320px;
+        }
+
+        .seccion-oculta {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .seccion-visible {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .topbar-semanas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+            padding-bottom: 18px;
+            border-bottom: var(--borde-sutil);
+        }
+
+        button.pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #334155;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(15, 23, 42, 0.09);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button.pill-btn:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px -5px rgba(15, 23, 42, 0.12);
+        }
+
+        button.pill-btn.activo {
+            color: #ffffff;
+        }
+
+        .estado-inicial-box {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px dashed rgba(99, 102, 241, 0.4);
+            border-radius: 20px;
+            padding: 36px;
+            text-align: center;
+            color: var(--texto-atenuado);
+            box-shadow: var(--sombra-sofisticada);
+        }
+
+        .estado-inicial-box h2 {
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .main h1 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+            color: #0f172a;
+        }
+
+        .main h2 {
+            font-size: 1.38rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 28px 0 14px;
+        }
+
+        .bienvenida {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 22px 28px;
+            border-radius: 16px;
+            margin-bottom: 26px;
+            border: 1px solid var(--cristal-borde);
+            line-height: 1.7;
+            color: var(--texto-atenuado);
+            box-shadow: var(--sombra-sofisticada);
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 24px;
+            border-radius: 20px;
+            margin-bottom: 32px;
+            border: 1px solid var(--cristal-borde);
+            box-shadow: var(--sombra-sofisticada);
+        }
+
+        .datos div small {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #7c3aed;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .datos div h3 {
+            font-size: 1rem;
+            color: var(--texto-brillante);
+            font-weight: 700;
+        }
+
+        /* === TARJETAS === */
+        .ejercicios-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .tarjeta {
+            background: rgba(255, 255, 255, 0.82);
+            padding: 24px 20px;
+            border-radius: 18px;
+            border: 1px solid var(--cristal-borde);
+            text-decoration: none;
+            color: var(--texto-brillante);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: var(--sombra-sofisticada);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .tarjeta h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .tarjeta p, .tarjeta li {
+            font-size: 0.88rem;
+            color: var(--texto-atenuado);
+            line-height: 1.55;
+        }
+
+        .tarjeta ul {
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        .tarjeta:hover,
+        .tarjeta.seleccionada {
+            border-color: rgba(168, 85, 247, 0.55);
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
+        }
+
+        .tarjeta.seleccionada {
+            border-width: 2px;
+            background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+        }
+
+        .tag-grupo {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.12);
+            color: #4f46e5;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+
+        .formula-box {
+            margin-top: 10px;
+            font-family: 'Consolas', monospace;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .btn-acceso {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 10px 16px;
+            background: var(--gradiente-premium);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .btn-acceso:hover {
+            background: var(--gradiente-hover);
+            box-shadow: 0 8px 18px -5px rgba(168, 85, 247, 0.45);
+        }
+
+        /* === CONTENEDOR DE SIMULADORES === */
+        .calc {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--cristal-borde);
+            box-shadow: 0 25px 50px -20px rgba(15, 23, 42, 0.14);
+            margin-top: 26px;
+        }
+
+        .calc-header {
+            background: rgba(255, 255, 255, 0.7);
+            border-bottom: var(--borde-sutil);
+            color: #0f172a;
+            padding: 20px 28px;
+            font-weight: 800;
+            font-size: 1.12rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-cerrar {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-cerrar:hover {
+            background: #fecaca;
+        }
+
+        .calc-body {
+            padding: 28px;
+        }
+
+        .calc-body h3 {
+            font-size: 1.18rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .calc-body p {
+            color: var(--texto-atenuado);
+            line-height: 1.65;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .inputs-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .calc-body label {
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+        }
+
+        .calc-body input, .calc-body select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--texto-brillante);
+            font-size: 0.95rem;
+        }
+
+        .calc-body input:focus, .calc-body select:focus {
+            outline: none;
+            border-color: #a855f7;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.12);
+        }
+
+        .calc-body button.btn-resolver {
+            width: 100%;
+            padding: 15px;
+            margin-top: 22px;
+            background: var(--gradiente-premium);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.25s;
+            box-shadow: 0 8px 20px -6px rgba(168, 85, 247, 0.4);
+        }
+
+        .calc-body button.btn-resolver:hover {
+            background: var(--gradiente-hover);
+            transform: translateY(-2px);
+        }
+
+        .resultado {
+            margin-top: 22px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 20px;
+            border-radius: 16px;
+            color: #14532d;
+        }
+
+        .resultado h3 {
+            color: #16a34a;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .resultado p {
+            color: #14532d;
+            margin-bottom: 6px;
+        }
+
+        .proceso-pasos {
+            margin-top: 14px;
+            background: #ffffff;
+            border: 1px solid #dcfce7;
+            border-radius: 12px;
+            padding: 16px 20px;
+        }
+
+        .proceso-pasos h4 {
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #15803d;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .proceso-pasos ol {
+            padding-left: 20px;
+            color: #1e293b;
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+
+        .proceso-pasos li {
+            margin-bottom: 6px;
+        }
+
+        .proceso-pasos code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.86rem;
+            color: #4f46e5;
+            font-weight: 700;
+        }
+
+        /* === TABLAS DE DATOS === */
+        .tabla-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 14px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+
+        table.tabla-datos {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        table.tabla-datos th {
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 800;
+            padding: 12px 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        table.tabla-datos td {
+            padding: 10px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+        }
+
+        table.tabla-datos tr.fila-total td {
+            background: #f0fdf4;
+            font-weight: 800;
+            color: #14532d;
+            border-top: 2px solid #bbf7d0;
+        }
+
+        /* === LÍNEA DE TIEMPO Y GRÁFICA === */
+        .visual-box {
+            margin-top: 22px;
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.1);
+        }
+
+        .visual-box h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .timeline-wrap {
+            width: 100%;
+            overflow-x: auto;
+            padding: 8px 0;
+        }
+
+        .timeline-track {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-width: 540px;
+            padding: 46px 24px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 30px;
+            right: 30px;
+            top: 50%;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+            transform: translateY(-50%);
+            border-radius: 999px;
+            z-index: 1;
+        }
+
+        .nodo {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 165px;
+        }
+
+        .nodo-punto {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid #7c3aed;
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15);
+        }
+
+        .nodo-punto.positivo {
+            border-color: #16a34a;
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
+        }
+
+        .nodo-punto.negativo {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.15);
+        }
+
+        .nodo-etiqueta-arriba {
+            position: absolute;
+            bottom: 26px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #0f172a;
+            white-space: nowrap;
+            background: #f8fafc;
+            padding: 4px 8px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .nodo-etiqueta-abajo {
+            position: absolute;
+            top: 26px;
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .barras-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .barra-item {
+            display: grid;
+            grid-template-columns: 185px 1fr 125px;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+        }
+
+        .barra-label {
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .barra-track {
+            height: 20px;
+            background: #f1f5f9;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .barra-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        .barra-valor {
+            font-weight: 800;
+            color: #0f172a;
+            text-align: right;
+        }
+
+        .separador-u3 {
+            margin: 42px 0 24px;
+            padding: 18px 24px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(168, 85, 247, 0.12) 100%);
+            border-left: 5px solid #7c3aed;
+            border-radius: 14px;
+        }
+
+        .separador-u3 h2 {
+            margin: 0 0 6px !important;
+            color: #1e1b4b;
+        }
+
+        .separador-u3 p {
+            color: #475569;
+            font-size: 0.92rem;
+        }
+
+        @media(max-width: 1150px) {
+            .ejercicios-grid, .datos, .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 780px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; border-right: none; border-bottom: var(--borde-sutil); }
+            .ejercicios-grid, .datos, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .main { padding: 25px 20px; }
+            .barra-item { grid-template-columns: 125px 1fr 100px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== SIDEBAR CON BOTONES POR SECCIÓN ==================== -->
+<aside class="sidebar">
+    <div class="logo">
+        <h2>Ingeniería Económica</h2>
+        <small>UAE • Computación 6S</small>
+    </div>
+
+    <nav class="menu">
+        <h4>General</h4>
+        <button type="button" id="side-btn-0" class="btn-semana" onclick="toggleSemana(0)">
+            <span>Portada y Ruta</span>
+            <span class="badge-sem">Inicio</span>
+        </button>
+
+        <h4>Unidad 1: Interés Simple y Equivalencias</h4>
+        <button type="button" id="side-btn-1" class="btn-semana" onclick="toggleSemana(1)">
+            <span>1.1 Interés simple</span>
+            <span class="badge-sem">U1</span>
+        </button>
+        <button type="button" id="side-btn-2" class="btn-semana" onclick="toggleSemana(2)">
+            <span>1.2 Descuento simple</span>
+            <span class="badge-sem">U1</span>
+        </button>
+        <button type="button" id="side-btn-3" class="btn-semana" onclick="toggleSemana(3)">
+            <span>1.3 Diagrama de tiempo</span>
+            <span class="badge-sem">U1</span>
+        </button>
+        <button type="button" id="side-btn-4" class="btn-semana" onclick="toggleSemana(4)">
+            <span>1.4 Ecuaciones equivalentes</span>
+            <span class="badge-sem">U1</span>
+        </button>
+        <button type="button" id="side-btn-5" class="btn-semana" onclick="toggleSemana(5)">
+            <span>1.5 Ecuaciones de valor</span>
+            <span class="badge-sem">U1</span>
+        </button>
+
+        <h4>Unidad 2: Interés Compuesto y Tasas</h4>
+        <button type="button" id="side-btn-6" class="btn-semana" onclick="toggleSemana(6)">
+            <span>2.1 Interés Compuesto, Tasas y Ecuaciones de Valor</span>
+            <span class="badge-sem">U2</span>
+        </button>
+
+        <h4>Unidad 3: Anualidades, Tipos y Práctica</h4>
+        <button type="button" id="side-btn-7" class="btn-semana" onclick="toggleSemana(7)">
+            <span>3.1 Anualidades, Tipos y 13 Ejercicios</span>
+            <span class="badge-sem">U3</span>
+        </button>
+
+        <h4 class="modulo-inactivo">+ Unidad 4: Valoración Financiera</h4>
+    </nav>
+</aside>
+
+<!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+<main class="main">
+
+    <!-- Barra de botones superiores -->
+    <div class="topbar-semanas">
+        <button type="button" id="top-btn-0" class="pill-btn" onclick="toggleSemana(0)">Inicio</button>
+        <button type="button" id="top-btn-1" class="pill-btn" onclick="toggleSemana(1)">1.1 Interés Simple</button>
+        <button type="button" id="top-btn-2" class="pill-btn" onclick="toggleSemana(2)">1.2 Descuento</button>
+        <button type="button" id="top-btn-3" class="pill-btn" onclick="toggleSemana(3)">1.3 Diagrama</button>
+        <button type="button" id="top-btn-4" class="pill-btn" onclick="toggleSemana(4)">1.4 Ec. Equivalentes</button>
+        <button type="button" id="top-btn-5" class="pill-btn" onclick="toggleSemana(5)">1.5 Ec. de Valor</button>
+        <button type="button" id="top-btn-6" class="pill-btn" onclick="toggleSemana(6)">Unidad 2</button>
+        <button type="button" id="top-btn-7" class="pill-btn" onclick="toggleSemana(7)">Unidad 3</button>
+    </div>
+
+    <!-- Mensaje inicial cuando todo está oculto -->
+    <div id="mensaje-vacio" class="estado-inicial-box">
+        <h2>UNIVERSIDAD AGRARIA DEL ECUADOR</h2>
+        <h2>TE INVITAMOS QUE REVISES CADA TEMA DONDE PODRÁS DESCUBRIR Y APRENDER</h2>
+        <p>Podrás ingresar en cada tema que mantiene sus respectivos contenidos, donde podrás visualizar y analizar cada práctica donde se plantean los ejercicios.</p>
+    </div>
+
+    <!-- ==================== SEMANA 0: PORTADA ==================== -->
+    <section id="semana-0" class="seccion-oculta">
+        <div class="calc-header" style="border-radius:16px; margin-bottom:22px;">
+            <span>BIENVENIDOS</span>
+            <button type="button" class="btn-cerrar" onclick="ocultarTodo()">✕ Ocultar</button>
+        </div>
+
+        <h1>Universidad Agraria del Ecuador</h1>
+        <div class="bienvenida">
+            Plataforma interactiva de <strong>Ingeniería Económica</strong>. Podrás usar los botones de cada sección para abrir y cerrar su respectivo material teórico, fórmulas y simuladores.
+        </div>
+
+        <div class="datos">
+            <div><small>Institución</small><h3>Universidad Agraria del Ecuador</h3></div>
+            <div><small>Carrera</small><h3>Computación en Línea Sexto Semestre</h3></div>
+            <div><small>Docente</small><h3>Ing. María del Pilar Avilés Vera</h3></div>
+            <div><small>Unidades Activas</small><h3>Unidad 1 - 2 - 3</h3></div>
+        </div>
+
+        <h2>Ruta de Aprendizaje</h2>
+        <div class="ejercicios-grid">
+            <div class="tarjeta" onclick="toggleSemana(1)"><h3>1. Unidad 1</h3><p>Interés simple, descuento simple, diagrama de tiempo, ecuaciones equivalentes y ecuaciones de valor.</p></div>
+            <div class="tarjeta" onclick="toggleSemana(6)"><h3>2. Unidad 2</h3><p>Interés compuesto, tasas equivalentes (efectiva y nominal) y ecuaciones de valor equivalente con sus ejercicios.</p></div>
+            <div class="tarjeta" onclick="toggleSemana(7)"><h3>3. Unidad 3</h3><p>Anualidades y tipos de anualidades (teoría y ejercicios), más los 13 ejercicios de anualidades especiales y rentas equivalentes.</p></div>
+            <div class="tarjeta"><h3>4. Unidad 4</h3><p>Tasa de rendimiento, tasa de retorno (TR) y análisis de rendimiento múltiple.</p></div>
+        </div>
+    </section>
+
+    <!-- ==================== SEMANA 1: 1.1 INTERÉS SIMPLE ==================== -->
+    <section id="semana-1" class="seccion-oculta">
+        <div class="calc-header" style="border-radius:16px; margin-bottom:22px;">
+            <span>1.1 Interés Simple </span>
+            <button type="button" class="btn-cerrar" onclick="ocultarTodo()">✕ Ocultar</button>
+        </div>
+
+        <h1>1.1 Interés Simple</h1>
+        <div class="bienvenida">
+            En el régimen de <strong>Interés Simple</strong>, el capital inicial (<em>C</em> o <em>P</em>) permanece constante durante toda la operación financiera; los intereses generados en cada periodo no se capitalizan ni se suman al capital base. Siempre debe cumplirse que la tasa (<em>i</em>) y el plazo (<em>n</em>) estén en la misma unidad de tiempo (por ejemplo, si <em>i</em> es anual, <em>n</em> se expresa en años: meses/12 o días/360).
+        </div>
+
+        <h2>Fórmulas Fundamentales del Interés Simple</h2>
+        <div class="grid-2">
+            <div class="tarjeta">
+                <span class="tag-grupo">Cálculo Directo</span>
+                <h3>Interés (I) y Monto o Valor Futuro (M)</h3>
+                <p>El interés ganado es proporcional al capital, la tasa y el tiempo; el monto acumulado es la suma del capital más el interés.</p>
+                <div class="formula-box">
+                    I = C &times; i &times; n<br>
+                    M = C + I = C(1 + i &times; n)
+                </div>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">Despejes</span>
+                <h3>Capital (C), Tasa (i) y Plazo (n)</h3>
+                <p>Permiten hallar cualquiera de las variables financieras a partir de los datos conocidos del contrato o inversión.</p>
+                <div class="formula-box">
+                    C = M / (1 + i &times; n) &nbsp;|&nbsp; C = I / (i &times; n)<br>
+                    i = I / (C &times; n) &nbsp;|&nbsp; n = I / (C &times; i)
+                </div>
+            </div>
+        </div>
+
+        <h2>Ejercicios de Clase y Simulador Interactivo</h2>
+        <div class="ejercicios-grid">
+            <button type="button" onclick="cargarCaso(1)" class="tarjeta">
+                <span class="tag-grupo">Ejercicio 1</span>
+                <h3>1. Calcular Tasa (i)</h3>
+                <p>¿Cuál es la tasa de interés a la que ha estado invirtiendo un capital de $110,000 que durante 2 años y 5 meses produjo $39,875 de interés?.</p>
+            </button>
+            <button type="button" onclick="cargarCasoU1_1(2)" class="tarjeta">
+                <span class="tag-grupo">Ejercicio 2</span>
+                <h3>2. Calcular Plazo (n)</h3>
+                <p>¿Qué tiempo habrá estado invertido un Capital de $85,000 que produjo un interés de $35.700 a una tasa anual de 21%?.</p>
+            </button>
+            <button type="button" onclick="cargarCasoU1_1(3)" class="tarjeta">
+                <span class="tag-grupo">Ejercicio 3</span>
+                <h3>3. Calcular Interés (I)</h3>
+                <p>¿Qué interés produce u capital de $40,000 en 1 año, 7 meses y 21 días, al 24% anual.</p>
+            </button>
+            <button type="button" onclick="cargarCasoU1_1(4)" class="tarjeta">
+                <span class="tag-grupo">Ejercicio 4</span>
+                <h3>4. Calcular Capital (C)</h3>
+                <p>¿Qué capital con tasa de interés del 12% anual produce intereses de $15,000 en 10 meses.</p>
+            </button>
+        </div>
+
+        <div class="calc">
+            <div class="calc-header">
+                <span>Simulador 1.1: Calculadora Integral de Interés Simple</span>
+            </div>
+            <div class="calc-body">
+                <div class="inputs-row">
+                    <div>
+                        <label>Variable a Calcular</label>
+                        <select id="u1_1_incognita" onchange="actualizarCamposU1_1()">
+                            <option value="I_M" selected>Interés (I) y Monto (M)</option>
+                            <option value="i">Tasa de Interés Anual (i %)</option>
+                            <option value="n">Plazo en Años / Meses (n)</option>
+                            <option value="C_desde_I">Capital (C) conociendo Interés (I)</option>
+                            <option value="C_desde_M">Capital / Valor Presente (C) conociendo Monto (M)</option>
+                        </select>
+                    </div>
+                    <div id="box_u1_1_c"><label>Capital Inicial (C $)</label><input id="u1_1_c" type="number" step="0.01" value="40000"></div>
+                    <div id="box_u1_1_m" style="display:none;"><label>Monto Futuro (M $)</label><input id="u1_1_m" type="number" step="0.01" value="1500"></div>
+                    <div id="box_u1_1_int" style="display:none;"><label>Interés Ganado (I $)</label><input id="u1_1_int" type="number" step="0.01" value="39875"></div>
+                    <div id="box_u1_1_tasa"><label>Tasa Anual (%)</label><input id="u1_1_tasa" type="number" step="0.01" value="24"></div>
+                    <div id="box_u1_1_anios"><label>Años</label><input id="u1_1_anios" type="number" step="0.01" value="1"></div>
+                    <div id="box_u1_1_meses"><label>Meses</label><input id="u1_1_meses" type="number" step="0.01" value="7"></div>
+                    <div id="box_u1_1_dias"><label>Días (base 360)</label><input id="u1_1_dias" type="number" step="1" value="21"></div>
+                </div>
+                <button type="button" class="btn-resolver" onclick="resolverU1_1()">Calcular Interés Simple y Graficar</button>
+                <div id="res_u1_1" class="resultado" style="display:none;"></div>
+                <div id="vis_u1_1" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEMANA 2: 1.2 DESCUENTO SIMPLE ==================== -->
+    <section id="semana-2" class="seccion-oculta">
+        <div class="calc-header" style="border-radius:16px; margin-bottom:22px;">
+            <span>1.2 Descuento Simple </span>
+            <button type="button" class="btn-cerrar" onclick="ocultarTodo()">✕ Ocultar</button>
+        </div>
+
+        <h1>1.2 Descuento Simple (Racional y Comercial)</h1>
+        <div class="bienvenida">
+            El <strong>Descuento Simple</strong> representa el costo o rebaja por cobrar o liquidar un documento antes de su fecha de vencimiento. Se distinguen dos modalidades estudiadas en la Unidad 1: el <strong>Descuento Racional o Matemático</strong> (calculado sobre el valor presente real) y el <strong>Descuento Comercial o Bancario</strong> (cobrado por anticipado sobre el valor nominal <em>F</em>).
+        </div>
+
+        <h2>Modalidades de Descuento Simple</h2>
+        <div class="grid-2">
+            <div class="tarjeta">
+                <span class="tag-grupo">Descuento Racional</span>
+                <h3>Sobre Valor Presente (VP)</h3>
+                <p>Equivale a descontar un monto futuro <em>F</em> a una tasa de interés simple <em>i</em> para hallar su valor actual <em>VP</em>.</p>
+                <div class="formula-box">
+                    VP = F / (1 + i &times; n)<br>
+                    D<sub>racional</sub> = F &minus; VP
+                </div>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">Descuento Comercial</span>
+                <h3>Cobrado por Anticipado sobre Nominal (F)</h3>
+                <p>Se aplica la tasa de descuento <em>d</em> directamente al valor nominal <em>F</em>. La tasa real al vencimiento es <em>i = d / (1 &minus; d&times;n)</em>.</p>
+                <div class="formula-box">
+                    D = F &times; d &times; n &nbsp;|&nbsp; P = F &minus; D = F(1 &minus; d &times; n)<br>
+                    Tasa real equivalente: i = d / (1 &minus; d &times; n)
+                </div>
+            </div>
+        </div>
+
+        <h2>Ejercicios Resueltos</h2>
+        <div class="ejercicios-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <button type="button" onclick="cargarCasoU1_2('comercial', 30000, 35, 8)" class="tarjeta">
+                <span class="tag-grupo"></span>
+                <h3>Caso 1: Descuento Comercial</h3>
+                <p>UN chulquero ofrece en préstamo $30,000 por 8 meses y cobra una tasa de 35% por anticipado (tasa real 45.65%).</p>
+            </button>
+            <button type="button" onclick="cargarCasoU1_2('racional', 1100, 10, 12)" class="tarjeta">
+                <span class="tag-grupo"></span>
+                <h3>Caso 2: Descuento Racional</h3>
+                <p>se pagarán $1,100 dentro de 1 año. La tasa simple es 10% anual (VP = $1,000; D = $100).</p>
+            </button>
+            <button type="button" onclick="cargarCasoU1_2('racional', 1500, 6, 9)" class="tarjeta">
+                <span class="tag-grupo"></span>
+                <h3>Caso 3: Valor Presente</h3>
+                <p>En contrar el valor presente, al 6% de interés simple, de $1.500 con vencimiento en 9 meses.</p>
+            </button>
+        </div>
+
+        <div class="calc">
+            <div class="calc-header">
+                <span>Simulador 1.2: Calculadora de Descuento Simple</span>
+            </div>
+            <div class="calc-body">
+                <div class="inputs-row">
+                    <div>
+                        <label>Tipo de Descuento</label>
+                        <select id="u1_2_tipo">
+                            <option value="comercial" selected>Descuento Comercial / Bancario (D = F·d·n)</option>
+                            <option value="racional">Descuento Racional / Matemático (VP = F/(1+i·n))</option>
+                        </select>
+                    </div>
+                    <div><label>Valor Nominal (F $)</label><input id="u1_2_f" type="number" step="0.01" value="30000"></div>
+                    <div><label>Tasa Anual d o i (%)</label><input id="u1_2_tasa" type="number" step="0.01" value="35"></div>
+                    <div><label>Plazo en Meses</label><input id="u1_2_meses" type="number" step="0.1" value="8"></div>
+                </div>
+                <button type="button" class="btn-resolver" onclick="resolverU1_2()">Calcular Descuento y Capital Líquido</button>
+                <div id="res_u1_2" class="resultado" style="display:none;"></div>
+                <div id="vis_u1_2" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEMANA 3: 1.3 DIAGRAMA DE TIEMPO ==================== -->
+    <section id="semana-3" class="seccion-oculta">
+        <div class="calc-header" style="border-radius:16px; margin-bottom:22px;">
+            <span>1.3 Diagrama de Tiempo </span>
+            <button type="button" class="btn-cerrar" onclick="ocultarTodo()">✕ Ocultar</button>
+        </div>
+
+        <h1>1.3 Diagrama de Tiempo y Flujos de Efectivo</h1>
+        <div class="bienvenida">
+            Un <strong>Diagrama de Tiempo</strong> representa gráficamente en una línea cronológica las fechas, plazos y cantidades de dinero de una operación financiera. Por convención, los <strong>depósitos o ingresos</strong> se ubican hacia arriba (+) y los <strong>retiros o pagos</strong> hacia abajo (&minus;), permitiendo visualizar claramente cuántos días o periodos debe trasladarse cada flujo hasta una <strong>fecha focal</strong> común.
+        </div>
+
+        <h2>Reglas de Construcción del Diagrama</h2>
+        <div class="grid-2">
+            <div class="tarjeta">
+                <span class="tag-grupo">Metodología</span>
+                <h3>Pasos para Graficar Flujos</h3>
+                <ul>
+                    <li><strong>Orden cronológico:</strong> Ubicar de izquierda a derecha la fecha inicial, fechas intermedias y fecha final.</li>
+                    <li><strong>Sentido de los flujos:</strong> Entradas/depósitos arriba (+); salidas/retiros abajo (&minus;).</li>
+                    <li><strong>Conteo de tiempo:</strong> Calcular los días exactos o comerciales (año de 360 días) hasta la fecha focal.</li>
+                </ul>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">Traslado en el Tiempo</span>
+                <h3>Capitalización vs. Descuento</h3>
+                <div class="formula-box">
+                    Hacia adelante (futuro): M = C(1 + i &times; n)<br>
+                    Hacia atrás (presente): C = M / (1 + i &times; n)<br>
+                    Saldo neto en Fecha Focal = &Sigma; Entradas &minus; &Sigma; Salidas
+                </div>
+            </div>
+        </div>
+
+        <h2>Casos de Diagrama de Tiempo y Simulador</h2>
+        <div class="grid-2">
+            <button type="button" onclick="seleccionarCasoDiagrama(1)" class="tarjeta">
+                <span class="tag-grupo"></span>
+                <h3>Caso A: Financiar 3 Montos Futuros</h3>
+                <p>Se busca invertir el 15-Feb al 5.1% simple anual para disponer de $7,000 (9-May, 83d), $15,500 (20-Jun, 125d) y $10,000 (23-Dic, 311d).</p>
+            </button>
+            <button type="button" onclick="seleccionarCasoDiagrama(2)" class="tarjeta">
+                <span class="tag-grupo"></span>
+                <h3>Caso B: Depósitos y Retiro (Adriana)</h3>
+                <p>Adriana depósita $15,000 (15-Dic, 145d) y $10,000 (11-Mar, 59d),  retiro $9,500 (28-Ene, 101d). valora todo al 9-May con el 12.48% anual.</p>
+            </button>
+        </div>
+
+        <div id="simulador-diagrama-1" class="calc">
+            <div class="calc-header">
+                <span>Simulador 1.3A: Diagrama de Tiempo para Financiar Montos Futuros (FF: Inicio)</span>
+            </div>
+            <div class="calc-body">
+                <div class="inputs-row">
+                    <div><label>Monto 1 ($)</label><input id="u1_3a_m1" type="number" value="7000"></div>
+                    <div><label>Días a Monto 1</label><input id="u1_3a_d1" type="number" value="83"></div>
+                    <div><label>Monto 2 ($)</label><input id="u1_3a_m2" type="number" value="15500"></div>
+                    <div><label>Días a Monto 2</label><input id="u1_3a_d2" type="number" value="125"></div>
+                    <div><label>Monto 3 ($)</label><input id="u1_3a_m3" type="number" value="10000"></div>
+                    <div><label>Días a Monto 3</label><input id="u1_3a_d3" type="number" value="311"></div>
+                    <div><label>Tasa Simple Anual (%)</label><input id="u1_3a_i" type="number" step="0.01" value="5.1"></div>
+                </div>
+                <button type="button" class="btn-resolver" onclick="resolverU1_3A()">Generar Diagrama de Tiempo y Capital Inicial</button>
+                <div id="res_u1_3a" class="resultado" style="display:none;"></div>
+                <div id="vis_u1_3a" style="display:none;"></div>
+            </div>
+        </div>
+
+        <div id="simulador-diagrama-2" class="calc" style="display:none;">
+            <div class="calc-header">
+                <span>Simulador 1.3B: Diagrama de Tiempo con Entradas y Salidas (FF: Final)</span>
+            </div>
+            <div class="calc-body">
+                <div class="inputs-row">
+                    <div><label>Depósito 1 (+$)</label><input id="u1_3b_dep1" type="number" value="15000"></div>
+                    <div><label>Días Dep. 1 a FF</label><input id="u1_3b_dias1" type="number" value="145"></div>
+                    <div><label>Retiro 1 (-$)</label><input id="u1_3b_ret1" type="number" value="9500"></div>
+                    <div><label>Días Ret. 1 a FF</label><input id="u1_3b_dias2" type="number" value="101"></div>
+                    <div><label>Depósito 2 (+$)</label><input id="u1_3b_dep2" type="number" value="10000"></div>
+                    <div><label>Días Dep. 2 a FF</label><input id="u1_3b_dias3" type="number" value="59"></div>
+                    <div><label>Tasa Simple Anual (%)</label><input id="u1_3b_i" type="number" step="0.01" value="12.48"></div>
+                </div>
+                <button type="button" class="btn-resolver" onclick="resolverU1_3B()">Generar Diagrama de Tiempo y Saldo en Fecha Focal</button>
+                <div id="res_u1_3b" class="resultado" style="display:none;"></div>
+                <div id="vis_u1_3b" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEMANA 4: 1.4 ECUACIONES EQUIVALENTES ==================== -->
+    <section id="semana-4" class="seccion-oculta">
+        <div class="calc-header" style="border-radius:16px; margin-bottom:22px;">
+            <span>1.4 Ecuaciones Equivalentes </span>
+            <button type="button" class="btn-cerrar" onclick="ocultarTodo()">✕ Ocultar</button>
+        </div>
+
+        <h1>1.4 Ecuaciones Equivalentes y Tasas Equivalentes</h1>
+        <div class="bienvenida">
+            Dos tasas de interés con distintos periodos de capitalización son <strong>equivalentes</strong> cuando producen exactamente el mismo monto acumulado (<em>M<sub>1</sub> = M<sub>2</sub></em>) e iguales intereses sobre un mismo capital en el mismo plazo de tiempo. Este principio permite comparar objetivamente alternativas financieras (como inversiones a plazo fijo, bonos o certificados con distinta frecuencia de capitalización).
+        </div>
+
+        <h2>Fórmulas de Equivalencia de Tasas</h2>
+        <div class="grid-2">
+            <div class="tarjeta">
+                <span class="tag-grupo">Igualación de Montos</span>
+                <h3>Ecuación de Tasas Equivalentes</h3>
+                <p>Igualando los factores de acumulación anual (<em>n = 1</em>) para dos frecuencias <em>p<sub>1</sub></em> y <em>p<sub>2</sub></em>:</p>
+                <div class="formula-box">
+                    (1 + i<sub>1</sub> / p<sub>1</sub>)<sup>p<sub>1</sub></sup> = (1 + i<sub>2</sub> / p<sub>2</sub>)<sup>p<sub>2</sub></sup><br>
+                    i<sub>1</sub> = p<sub>1</sub> &times; [ (1 + i<sub>2</sub> / p<sub>2</sub>)<sup>p<sub>2</sub> / p<sub>1</sub></sup> &minus; 1 ]
+                </div>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">Tasa Efectiva Anual</span>
+                <h3>Conversión Nominal a Efectiva (TEA)</h3>
+                <p>La tasa efectiva mide el rendimiento real anual sobre el capital tras considerar todas las capitalizaciones del año:</p>
+                <div class="formula-box">
+                    TEA = (1 + i / p)<sup>p</sup> &minus; 1<br>
+                    M = C(1 + i / p)<sup>n &times; p</sup>
+                </div>
+            </div>
+        </div>
+
+        <h2>Ejercicios Resueltos</h2>
+        <div class="grid-2">
+            <button type="button" onclick="cargarCasoU1_4(12.96, 12, 2)" class="tarjeta">
+                <span class="tag-grupo">Ejemplo 1</span>
+                <h3> Mensual a Semestral</h3>
+                <p>¿Cuál es la tasa anual capitalizable por semestre equivalente al 12.96% anual compuesto por mes? (R// 13.31%).</p>
+            </button>
+            <button type="button" onclick="cargarCasoU1_4(20.60, 52, 12)" class="tarjeta">
+                <span class="tag-grupo">Ejemplo 2</span>
+                <h3> Comparación de Inversiones</h3>
+                <p>Parae invertir un capital, el arquitecto Gómez tiene las siguientes opciones:</p> 
+                    <p>(a) invertir a plazo fijo con interés del 21.5% capitalizable por semestre(20.5958% mes)</p> 
+                    <p>(b) certificados que abonan el  20.6% capitalizable cada semana(20.736%)</p> 
+                    <p>bonos que le dan a ganar el 20.68% compuesto por mes.</p>
+            </button>
+        </div>
+
+        <div class="calc">
+            <div class="calc-header">
+                <span>Simulador 1.4: Conversor de Tasas Equivalentes</span>
+            </div>
+            <div class="calc-body">
+                <div class="inputs-row">
+                    <div><label>Tasa Nominal Conocida (%)</label><input id="u1_4_i2" type="number" step="0.01" value="12.96"></div>
+                    <div>
+                        <label>Capitalización Conocida (p₂)</label>
+                        <select id="u1_4_p2">
+                            <option value="1">Anual (1)</option>
+                            <option value="2">Semestral (2)</option>
+                            <option value="4">Trimestral (4)</option>
+                            <option value="6">Bimestral (6)</option>
+                            <option value="12" selected>Mensual (12)</option>
+                            <option value="24">Quincenal (24)</option>
+                            <option value="52">Semanal (52)</option>
+                            <option value="360">Diaria (360)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Capitalización Buscada (p₁)</label>
+                        <select id="u1_4_p1">
+                            <option value="1">Anual / TEA (1)</option>
+                            <option value="2" selected>Semestral (2)</option>
+                            <option value="4">Trimestral (4)</option>
+                            <option value="6">Bimestral (6)</option>
+                            <option value="12">Mensual (12)</option>
+                            <option value="24">Quincenal (24)</option>
+                            <option value="52">Semanal (52)</option>
+                        </select>
+                    </div>
+                    <div><label>Capital de Prueba ($)</label><input id="u1_4_cap" type="number" step="100" value="10000"></div>
+                </div>
+                <button type="button" class="btn-resolver" onclick="resolverU1_4()">Calcular Tasa Equivalente y Comprobar Monto</button>
+                <div id="res_u1_4" class="resultado" style="display:none;"></div>
+                <div id="vis_u1_4" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEMANA 5: 1.5 ECUACIONES DE VALOR ==================== -->
+    <section id="semana-5" class="seccion-oculta">
+        <div class="calc-header" style="border-radius:16px; margin-bottom:22px;">
+            <span>1.5 Ecuaciones de Valor </span>
+            <button type="button" class="btn-cerrar" onclick="ocultarTodo()">✕ Ocultar</button>
+        </div>
+
+        <h1>1.5 Ecuaciones de Valor Equivalente</h1>
+        <div class="bienvenida">
+            Una <strong>Ecuación de Valor</strong> se utiliza cuando un deudor y un acreedor acuerdan sustituir un conjunto de obligaciones originales por un nuevo plan de pagos. Para que ambos conjuntos sean financieramente equivalentes, todos los flujos deben trasladarse a una misma <strong>Fecha Focal (FF)</strong> a la tasa convenida, cumpliendo: <strong>&Sigma; Deudas en FF = &Sigma; Pagos en FF</strong>.
+        </div>
+
+        <h2>Reglas de Traslado en Ecuaciones de Valor</h2>
+        <div class="grid-2">
+            <div class="tarjeta">
+                <span class="tag-grupo">Régimen Simple </span>
+                <h3>Ecuación de Valor con Interés Simple</h3>
+                <p>En interés simple el resultado depende de la fecha focal elegida:</p>
+                <div class="formula-box">
+                    Hacia adelante: M = C(1 + i &times; n)<br>
+                    Hacia atrás: C = M / (1 + i &times; n)
+                </div>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">Régimen Compuesto </span>
+                <h3>Ecuación de Valor con Interés Compuesto</h3>
+                <p>En interés compuesto el valor de la incógnita <em>X</em> es invariante sin importar la fecha focal elegida:</p>
+                <div class="formula-box">
+                    Hacia adelante: VF = VP(1 + i)<sup>n</sup><br>
+                    Hacia atrás: VP = VF(1 + i)<sup>&minus;n</sup>
+                </div>
+            </div>
+        </div>
+
+        <h2>Ejercicios Resueltos</h2>
+        <div class="ejercicios-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <button type="button" onclick="cargarCasoU1_5('comp_ff8')" class="tarjeta">
+                <span class="tag-grupo">(Digna Abreu)</span>
+                <h3>2. Compuesto (FF Mes 8)</h3>
+                <p>Recibió $78,000 prestados con el interés al 24% anual convertible mensual (cap. mensual). Comprometiendoce a liquidar dicha deuda mediante 3 pagos:$18,000 al cabo de (1.5meses), $30,000 dentro de (4meses) y el útimo pago al cabo de X (8meses) &rarr; X = $38,443.84. Determine la cantidad del tercer pago y el interés total pagado</p>
+            </button>
+            <button type="button" onclick="cargarCasoU1_5('comp_ff4')" class="tarjeta">
+                <span class="tag-grupo">(Invarianza)</span>
+                <h3>3. Compuesto (FF Mes 4)</h3>
+                <p>Mismo caso de $78,000 cambiando la fecha focal al mes 4 &rarr; X = $38,443.84.</p>
+            </button>
+        </div>
+
+        <div class="calc">
+            <div class="calc-header">
+                <span>Simulador 1.5: Resolución de Ecuaciones de Valor</span>
+            </div>
+            <div class="calc-body">
+                <div class="inputs-row">
+                    <div>
+                        <label>Régimen y Caso</label>
+                        <select id="u1_5_regimen" onchange="cambiarRegimenU1_5()">
+                            <option value="compuesto" selected>Interés Compuesto (Caso Digna Abreu)</option>
+                            <option value="simple">Interés Simple (Caso Frank Ayres)</option>
+                        </select>
+                    </div>
+                    <div><label id="lbl_u1_5_d1">Deuda 1 ($)</label><input id="u1_5_d1" type="number" step="0.01" value="78000"></div>
+                    <div id="box_u1_5_d2" style="display:none;"><label>Deuda 2 en Mes 9 ($)</label><input id="u1_5_d2" type="number" step="0.01" value="2500"></div>
+                    <div><label id="lbl_u1_5_tasa">Tasa Mensual (%)</label><input id="u1_5_tasa" type="number" step="0.01" value="2"></div>
+                    <div><label id="lbl_u1_5_p1">Pago 1 ($)</label><input id="u1_5_p1" type="number" step="0.01" value="18000"></div>
+                    <div id="box_u1_5_p2"><label>Pago 2 en Mes 4 ($)</label><input id="u1_5_p2" type="number" step="0.01" value="30000"></div>
+                    <div id="box_u1_5_ff">
+                        <label>Fecha Focal (FF)</label>
+                        <select id="u1_5_ff">
+                            <option value="8" selected>Mes 8</option>
+                            <option value="4">Mes 4</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" class="btn-resolver" onclick="resolverU1_5()">Plantear Ecuación de Valor y Calcular X</button>
+                <div id="res_u1_5" class="resultado" style="display:none;"></div>
+                <div id="vis_u1_5" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEMANA 6: UNIDAD 2 (INTERÉS COMPUESTO, TASAS Y ECUACIONES DE VALOR) ==================== -->
+    <section id="semana-6" class="seccion-oculta">
+        <div class="calc-header" style="border-radius:16px; margin-bottom:22px;">
+            <span>Unidad 2: Interés Compuesto • Tasas Equivalentes, Efectiva y Nominal • Ecuaciones de Valor Equivalente</span>
+            <button type="button" class="btn-cerrar" onclick="ocultarTodo()">✕ Ocultar</button>
+        </div>
+
+        <h1>Unidad 2: Interés Compuesto y Equivalencias Financieras</h1>
+        <div class="bienvenida">
+            En el régimen de <strong>Interés Compuesto</strong>, los intereses generados en cada periodo se suman (capitalizan) al capital inicial, de modo que los intereses sucesivos se calculan sobre el nuevo monto acumulado. Esta unidad abarca exclusivamente: <strong>Interés Compuesto</strong>, <strong>Tasas Equivalentes, Efectiva y Nominal</strong>, y <strong>Ecuaciones de Valor Equivalente</strong> con sus respectivos ejercicios.
+        </div>
+
+        <h2>Fundamentos Teóricos y Fórmulas</h2>
+        <div class="grid-3">
+            <div class="tarjeta">
+                <span class="tag-grupo">2.1 Interés Compuesto</span>
+                <h3>Capitalización Periódica</h3>
+                <p>El interés se adiciona al capital cada <em>p</em> periodos por año durante <em>n</em> años (total de periodos <em>np</em>).</p>
+                <div class="formula-box">
+                    M = C(1 + i / p)<sup>np</sup><br>
+                    C = M / (1 + i / p)<sup>np</sup><br>
+                    I = M &minus; C
+                </div>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">2.2 Tasas Equivalentes</span>
+                <h3>Efectiva, Nominal y Equivalente</h3>
+                <ul>
+                    <li><strong>Tasa Nominal (i):</strong> Tasa anual de referencia capitalizable <em>p</em> veces.</li>
+                    <li><strong>Tasa Efectiva (TEA):</strong> Tasa real anual que actúa sobre el capital.</li>
+                    <li><strong>Tasas Equivalentes:</strong> Producen iguales intereses en el mismo plazo con distinta capitalización.</li>
+                </ul>
+                <div class="formula-box">
+                    TEA = (1 + i / p)<sup>p</sup> &minus; 1<br>
+                    (1 + i<sub>1</sub> / p<sub>1</sub>)<sup>p<sub>1</sub></sup> = (1 + i<sub>2</sub> / p<sub>2</sub>)<sup>p<sub>2</sub></sup>
+                </div>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">2.3 Ecuaciones de Valor Equivalente</span>
+                <h3>Traslado a Fecha Focal (FF)</h3>
+                <p>Dos conjuntos de pagos son equivalentes si tienen el mismo valor en una fecha focal bajo la misma tasa:</p>
+                <div class="formula-box">
+                    Hacia adelante: VF = VP(1 + i)<sup>n</sup><br>
+                    Hacia atrás: VP = VF / (1 + i)<sup>n</sup><br>
+                    &Sigma; Obligaciones<sub>FF</sub> = &Sigma; Pagos<sub>FF</sub>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULADOR A: INTERÉS COMPUESTO -->
+        <h2>2.1 Ejercicios y Simulador de Interés Compuesto</h2>
+        <div class="ejercicios-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <button type="button" onclick="cargarCasoU2_IC('monto', 100, 10, 4, 1)" class="tarjeta">
+                <span class="tag-grupo">Ejercicio 1</span>
+                <h3>Capitalización Trimestral</h3>
+                <p>Obtenga el monto que se acumulan en 1 año, si un capital de $100 se invierte al 10% compuesto trimestralmente. (M = $110.38).</p>
+            </button>
+            <button type="button" onclick="cargarCasoU2_IC('capital', 40000, 12.69, 6, 0.833333)" class="tarjeta">
+                <span class="tag-grupo">Ejercicio 2 </span>
+                <h3>Cálculo de Capital Inicial (C)</h3>
+                <p>(A) ¿Qué capital debe invertirse ahora al 12.69% anual capitalizable por bimestres para tener $40,000 en 10 meses?</p>
+                <p>(B) ¿A cuánto ascienden los intereses?</p>
+                <p>Monto de $40,000 en 10 meses al 12.69% cap. bimestral (C = $36,025.69).</p>
+            </button>
+            <button type="button" onclick="cargarCasoU2_IC('monto', 65000, 10, 2, 3)" class="tarjeta">
+                <span class="tag-grupo">Ejercicio 3 </span>
+                <h3>Monto Compuesto a 3 Años</h3>
+                <p>Obtenga el monto que se acumulan en tres años, si un capital de $65,000 se invierte al 10% compuesto por semestre(M = $87,106.22).</p>
+            </button>
+        </div>
+
+        <div class="calc">
+            <div class="calc-header">
+                <span>Calculadora de Interés Compuesto (Monto M, Capital C e Interés I)</span>
+            </div>
+            <div class="calc-body">
+                <div class="inputs-row">
+                    <div>
+                        <label>Variable a Calcular</label>
+                        <select id="u2_ic_inc" onchange="toggleCamposU2_IC()">
+                            <option value="monto" selected>Monto Futuro (M) e Interés (I)</option>
+                            <option value="capital">Capital Inicial / Valor Presente (C)</option>
+                        </select>
+                    </div>
+                    <div id="box_u2_ic_c"><label>Capital Inicial (C $)</label><input id="u2_ic_c" type="number" step="0.01" value="65000"></div>
+                    <div id="box_u2_ic_m" style="display:none;"><label>Monto Futuro (M $)</label><input id="u2_ic_m" type="number" step="0.01" value="40000"></div>
+                    <div><label>Tasa Nominal Anual (%)</label><input id="u2_ic_i" type="number" step="0.01" value="10"></div>
+                    <div>
+                        <label>Capitalización (p)</label>
+                        <select id="u2_ic_p">
+                            <option value="1">Anual (1)</option>
+                            <option value="2" selected>Semestral (2)</option>
+                            <option value="4">Trimestral (4)</option>
+                            <option value="6">Bimestral (6)</option>
+                            <option value="12">Mensual (12)</option>
+                            <option value="24">Quincenal (24)</option>
+                            <option value="52">Semanal (52)</option>
+                            <option value="360">Diaria (360)</option>
+                        </select>
+                    </div>
+                    <div><label>Plazo en Años (n)</label><input id="u2_ic_n" type="number" step="0.0001" value="3"></div>
+                </div>
+                <button type="button" class="btn-resolver" onclick="resolverU2_IC()">Calcular Interés Compuesto y Tabla</button>
+                <div id="res_u2_ic" class="resultado" style="display:none;"></div>
+                <div id="vis_u2_ic" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- SIMULADOR B: TASAS EQUIVALENTES, EFECTIVA Y NOMINAL -->
+        <h2>2.2 Ejercicios y Simulador de Tasas Equivalentes, Efectiva y Nominal</h2>
+        <div class="grid-2">
+            <button type="button" onclick="cargarCasoU2_Tasas(12.96, 12, 2)" class="tarjeta">
+                <span class="tag-grupo">Ejercicio 1 </span>
+                <h3>Tasa Mensual a Semestral</h3>
+                <p>¿Cuál es la tasa anual capitalizable por semestre equivalente al 12.96% anual compuesto por mes.</p>
+            </button>
+        </div>
+
+        <div class="calc">
+            <div class="calc-header">
+                <span>Conversor de Tasa Nominal, Tasa Efectiva Anual (TEA) y Tasa Equivalente</span>
+            </div>
+            <div class="calc-body">
+                <div class="inputs-row">
+                    <div><label>Tasa Nominal de Origen (%)</label><input id="u2_tasa_orig" type="number" step="0.01" value="12.96"></div>
+                    <div>
+                        <label>Capitalización de Origen (p₁)</label>
+                        <select id="u2_tasa_p1">
+                            <option value="1">Anual (1)</option>
+                            <option value="2">Semestral (2)</option>
+                            <option value="4">Trimestral (4)</option>
+                            <option value="6">Bimestral (6)</option>
+                            <option value="12" selected>Mensual (12)</option>
+                            <option value="24">Quincenal (24)</option>
+                            <option value="52">Semanal (52)</option>
+                            <option value="360">Diaria (360)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Capitalización Destino (p₂)</label>
+                        <select id="u2_tasa_p2">
+                            <option value="1">Anual / TEA (1)</option>
+                            <option value="2" selected>Semestral (2)</option>
+                            <option value="4">Trimestral (4)</option>
+                            <option value="6">Bimestral (6)</option>
+                            <option value="12">Mensual (12)</option>
+                            <option value="24">Quincenal (24)</option>
+                            <option value="52">Semanal (52)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" class="btn-resolver" onclick="resolverU2_Tasas()">Calcular Tasa Efectiva y Tasa Equivalente</button>
+                <div id="res_u2_tasas" class="resultado" style="display:none;"></div>
+                <div id="vis_u2_tasas" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- SIMULADOR C: ECUACIONES DE VALOR EQUIVALENTE -->
+        <h2>2.3 Ejercicios y Simulador de Ecuaciones de Valor Equivalente</h2>
+        <div class="ejercicios-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <button type="button" onclick="cargarCasoU2_EV('ej3_s5')" class="tarjeta">
+                <span class="tag-grupo">Ejercicio 1</span>
+                <h3>Deudas $3,000 y $2,000</h3>
+                <p>Deudas hoy ($3,000) y mes 2 ($2,000); pago $2,000 hoy y X en mes 3 al 2% mensual (X = $3,101.21).</p>
+            </button>
+            <button type="button" onclick="cargarCasoU2_EV('abreu_ff8')" class="tarjeta">
+                <span class="tag-grupo">Ejercicio 2</span>
+                <h3>Digna Abreu (FF = Mes 8)</h3>
+                <p>Deuda $78,000 al 24% cap. mensual; pagos $18,000 (1.5m), $30,000 (4m) y X (8m) &rarr; X = $38,443.84.</p>
+            </button>
+            <button type="button" onclick="cargarCasoU2_EV('abreu_ff4')" class="tarjeta">
+                <span class="tag-grupo">Ejercicio 3</span>
+                <h3>Digna Abreu (FF = Mes 4)</h3>
+                <p>Comprobación cambiando fecha focal al mes 4 &rarr; X = $38,443.84.</p>
+            </button>
+        </div>
+
+        <div class="calc">
+            <div class="calc-header">
+                <span>Calculadora de Ecuaciones de Valor Equivalente en Fecha Focal</span>
+            </div>
+            <div class="calc-body">
+                <div class="inputs-row">
+                    <div><label>Deuda 1 ($)</label><input id="u2_ev_d1" type="number" step="0.01" value="3000"></div>
+                    <div><label>Mes Deuda 1</label><input id="u2_ev_td1" type="number" step="0.5" value="0"></div>
+                    <div><label>Deuda 2 ($)</label><input id="u2_ev_d2" type="number" step="0.01" value="2000"></div>
+                    <div><label>Mes Deuda 2</label><input id="u2_ev_td2" type="number" step="0.5" value="2"></div>
+                    <div><label>Pago 1 ($)</label><input id="u2_ev_p1" type="number" step="0.01" value="2000"></div>
+                    <div><label>Mes Pago 1</label><input id="u2_ev_tp1" type="number" step="0.5" value="0"></div>
+                    <div><label>Pago 2 ($)</label><input id="u2_ev_p2" type="number" step="0.01" value="0"></div>
+                    <div><label>Mes Pago 2</label><input id="u2_ev_tp2" type="number" step="0.5" value="0"></div>
+                    <div><label>Mes del Pago Incógnita (X)</label><input id="u2_ev_tx" type="number" step="0.5" value="3"></div>
+                    <div><label>Fecha Focal (Mes FF)</label><input id="u2_ev_ff" type="number" step="0.5" value="3"></div>
+                    <div><label>Tasa Efectiva Mensual (%)</label><input id="u2_ev_i" type="number" step="0.01" value="2"></div>
+                </div>
+                <button type="button" class="btn-resolver" onclick="resolverU2_EV()">Resolver Ecuación de Valor Equivalente</button>
+                <div id="res_u2_ev" class="resultado" style="display:none;"></div>
+                <div id="vis_u2_ev" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEMANA 7: UNIDAD 3 (ANUALIDADES Y TIPOS + 13 EJERCICIOS) ==================== -->
+    <section id="semana-7" class="seccion-oculta">
+        <div class="calc-header" style="border-radius:16px; margin-bottom:22px;">
+            <span>Unidad 3: Anualidades y Tipos de Anualidades + Práctica Integral (13 Ejercicios)</span>
+            <button type="button" class="btn-cerrar" onclick="ocultarTodo()">✕ Ocultar</button>
+        </div>
+
+        <h1>Unidad 3: Anualidades, Tipos de Anualidades y Práctica</h1>
+
+        <!-- PARTE A: ANUALIDADES Y TIPOS DE ANUALIDADES (SEGÚN EL DOCUMENTO) -->
+        <h2>A. Definición de Anualidades y Conceptos Clave</h2>
+        <div class="bienvenida">
+            Aunque literalmente la palabra <strong>anualidad</strong> indica periodos anuales, no necesariamente los pagos se realizan cada año, sino que su frecuencia puede ser cualquiera otra: <strong>mensual, semanal, semestral o diaria</strong>.
+        </div>
+
+        <div class="ejercicios-grid">
+            <div class="tarjeta">
+                <span class="tag-grupo">Definición 5.1</span>
+                <h3>Anualidad</h3>
+                <p>Sucesión de pagos generalmente iguales que se realizan a intervalos de tiempo iguales y con interés compuesto.</p>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">Definición 5.2</span>
+                <h3>Renta (R)</h3>
+                <p>Es el pago periódico de la anualidad y se expresa con la letra <strong>R</strong> (o <em>A</em>).</p>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">Definición 5.3</span>
+                <h3>Intervalo y Plazo</h3>
+                <p><strong>Intervalo de pago:</strong> tiempo entre dos pagos sucesivos. <strong>Plazo:</strong> tiempo entre la fecha inicial del primer periodo y terminal del último.</p>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">Definición 5.4</span>
+                <h3>Capital (C) y Monto (M)</h3>
+                <p>El valor equivalente a las rentas al inicio del plazo es el <strong>capital o valor presente (C)</strong>, y al final del plazo es el <strong>valor futuro o monto (M)</strong>.</p>
+            </div>
+        </div>
+
+        <h2>B. Clasificación y Tipos de Anualidades</h2>
+        <div class="grid-2">
+            <div class="tarjeta">
+                <span class="tag-grupo">1. Según las fechas inicial y terminal del plazo</span>
+                <h3>Anualidad Cierta vs. Eventual o Contingente</h3>
+                <ul>
+                    <li><strong>Anualidad cierta:</strong> Se estipulan y conocen las fechas extremas del plazo (ej.: crédito automotriz con número fijo de mensualidades).</li>
+                    <li><strong>Anualidad eventual o contingente:</strong> No se conoce al menos una de las fechas extremas del plazo (ej.: pensión mensual de jubilación que cesa al fallecer el beneficiario).</li>
+                </ul>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">2. Según el momento de los pagos</span>
+                <h3>Anualidad Anticipada vs. Ordinaria o Vencida</h3>
+                <ul>
+                    <li><strong>Anualidad anticipada:</strong> Los pagos o rentas se realizan al comienzo de cada periodo (ej.: depósito mensual desde la apertura de cuenta).</li>
+                    <li><strong>Anualidad ordinaria o vencida:</strong> Los pagos se realizan al final de cada periodo (ej.: amortización de un crédito al terminar cada mes).</li>
+                </ul>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">3. De acuerdo con la primera renta</span>
+                <h3>Anualidad Inmediata vs. Diferida</h3>
+                <ul>
+                    <li><strong>Anualidad inmediata:</strong> Los pagos se hacen desde el primer periodo (ej.: abonos comenzando el día de la compra).</li>
+                    <li><strong>Anualidad diferida:</strong> El primer pago no se realiza en el primer periodo, sino después (ej.: promociones "compre ahora y pague después").</li>
+                </ul>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">4. Según los intervalos de pago y duración</span>
+                <h3>Simple, General y Perpetua</h3>
+                <ul>
+                    <li><strong>Anualidad simple:</strong> Coincide la frecuencia de pagos con la de capitalización de intereses (ej.: pagos mensuales con tasa capitalizable por mes).</li>
+                    <li><strong>Anualidad general:</strong> Los periodos de capitalización son diferentes a los intervalos de pago (ej.: renta mensual con interés capitalizable por trimestre).</li>
+                    <li><strong>Perpetuidad o anualidad perpetua:</strong> Los pagos se realizan por tiempo ilimitado (ej.: beca mensual financiada por intereses de una donación).</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>C. Fórmulas Generales y Simulador de Tipos de Anualidades</h2>
+        <div class="grid-2">
+            <div class="tarjeta">
+                <span class="tag-grupo">Anualidad Ordinaria o Vencida</span>
+                <h3>Capital (C) y Monto (M) Vencidos</h3>
+                <div class="formula-box">
+                    C = R [ (1 &minus; (1 + i/p)<sup>&minus;np</sup>) / (i/p) ]<br>
+                    M = R [ ((1 + i/p)<sup>np</sup> &minus; 1) / (i/p) ]
+                </div>
+            </div>
+            <div class="tarjeta">
+                <span class="tag-grupo">Anualidad Anticipada</span>
+                <h3>Capital (C) y Monto (M) Anticipados</h3>
+                <div class="formula-box">
+                    C = R(1 + i/p) [ (1 &minus; (1 + i/p)<sup>&minus;np</sup>) / (i/p) ]<br>
+                    M = R(1 + i/p) [ ((1 + i/p)<sup>np</sup> &minus; 1) / (i/p) ]
+                </div>
+            </div>
+        </div>
+
+        <!-- Ejercicios introductorios de Tipos de Anualidades -->
+        <div class="ejercicios-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 20px;">
+            <button type="button" onclick="cargarEjercicioIntroU3('ordinaria', 500, 12, 2, 12)" class="tarjeta">
+                <span class="tag-grupo">Ejercicio Intro 1 • Vencida</span>
+                <h3>Anualidad Ordinaria / Vencida</h3>
+                <p>Renta mensual vencida de $500 durante 2 años al 12% anual capitalizable mensualmente.</p>
+            </button>
+            <button type="button" onclick="cargarEjercicioIntroU3('anticipada', 350, 9, 3, 12)" class="tarjeta">
+                <span class="tag-grupo">Ejercicio Intro 2 • Anticipada</span>
+                <h3>Anualidad Anticipada</h3>
+                <p>Depósito mensual anticipado de $350 durante 3 años al 9% anual capitalizable mensualmente.</p>
+            </button>
+            <button type="button" onclick="cargarEjercicioIntroU3('ordinaria', 1200, 10, 4, 4)" class="tarjeta">
+                <span class="tag-grupo">Ejercicio Intro 3 • Trimestral</span>
+                <h3>Anualidad Cierta Trimestral</h3>
+                <p>Pagos trimestrales vencidos de $1,200 por 4 años al 10% anual capitalizable trimestralmente.</p>
+            </button>
+        </div>
+
+        <div class="calc">
+            <div class="calc-header">
+                <span>Simulador de Anualidades y Tipos de Anualidades (C y M)</span>
+            </div>
+            <div class="calc-body">
+                <div class="inputs-row">
+                    <div>
+                        <label>Tipo de Anualidad</label>
+                        <select id="u3_intro_tipo">
+                            <option value="ordinaria" selected>Ordinaria o Vencida</option>
+                            <option value="anticipada">Anticipada</option>
+                        </select>
+                    </div>
+                    <div><label>Renta Periódica (R $)</label><input id="u3_intro_renta" type="number" step="0.01" value="500"></div>
+                    <div><label>Tasa Nominal Anual (%)</label><input id="u3_intro_tasa" type="number" step="0.01" value="12"></div>
+                    <div><label>Plazo en Años (n)</label><input id="u3_intro_anios" type="number" step="0.01" value="2"></div>
+                    <div>
+                        <label>Frecuencia de Pago/Cap. (p)</label>
+                        <select id="u3_intro_p">
+                            <option value="1">Anual (1)</option>
+                            <option value="2">Semestral (2)</option>
+                            <option value="4">Trimestral (4)</option>
+                            <option value="6">Bimestral (6)</option>
+                            <option value="12" selected>Mensual (12)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" class="btn-resolver" onclick="calcularIntroU3Anualidad()">Calcular Valor Presente (C) y Monto (M)</button>
+                <div id="res_u3_intro" class="resultado" style="display:none;"></div>
+                <div id="vis_u3_intro" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- SEPARADOR HACIA LOS 13 EJERCICIOS EXISTENTES DE UNIDAD 3 -->
+        <div class="separador-u3">
+            <h2>D. Práctica de Ejercicios por Tipo de Anualidad (13 Ejercicios)</h2>
+            
+        </div>
+
+        <h2>1. INMEDIATA (2 Ejercicios)</h2>
+        <div class="ejercicios-grid" id="grid-u3-g5">
+            <button type="button" id="card-u3-1" onclick="mostrarEjercicioU3(1)" class="tarjeta">
+                <span class="tag-grupo"> Inmediata</span>
+                <h3>Ejercicio 1: Monto (F) y VP (P)</h3>
+                <p>Depósitos mensuales de $300 por 5 años al 9% nominal mensual.</p>
+            </button>
+            <button type="button" id="card-u3-2" onclick="mostrarEjercicioU3(2)" class="tarjeta">
+                <span class="tag-grupo"> Inmediata</span>
+                <h3>Ejercicio 2: Cuota Mensual (A)</h3>
+                <p>Vehículo de $15,000 financiado a 3 años al 12% nominal mensual.</p>
+            </button>
+        </div>
+
+        <h2>2. DIFERIDA (1 Ejercicio)</h2>
+        <div class="ejercicios-grid" id="grid-u3-g6">
+            <button type="button" id="card-u3-3" onclick="mostrarEjercicioU3(3)" class="tarjeta">
+                <span class="tag-grupo">Diferida</span>
+                <h3>Ejercicio 3: VP y VF Diferidos</h3>
+                <p>12 pagos de $500 tras 3 meses de espera al 2% mensual.</p>
+            </button>
+        </div>
+
+        <h2>3. SIMPLE (2 Ejercicios)</h2>
+        <div class="ejercicios-grid" id="grid-u3">
+            <button type="button" id="card-u3-4" onclick="mostrarEjercicioU3(4)" class="tarjeta">
+                <span class="tag-grupo"> Simple Vencida</span>
+                <h3>Ejercicio 4: Fondo para Retiros</h3>
+                <p>Depósito hoy para retiros de $500 mensuales por 3 años al 12% anual.</p>
+            </button>
+            <button type="button" id="card-u3-5" onclick="mostrarEjercicioU3(5)" class="tarjeta">
+                <span class="tag-grupo"> Simple Anticipada</span>
+                <h3>Ejercicio 5: Ahorro Estudiantil</h3>
+                <p>10% de $350 ($35) anticipado por 4 años al 4% TEA.</p>
+            </button>
+        </div>
+
+        <h2>4. PERPETUA (4 Ejercicios)</h2>
+        <div class="ejercicios-grid" id="grid-u3-g9">
+            <button type="button" id="card-u3-6" onclick="mostrarEjercicioU3(6)" class="tarjeta">
+                <span class="tag-grupo"> Perpetua</span>
+                <h3>Ejercicio 6: Acción Trimestral</h3>
+                <p>Renta perpetua de $2,500 trimestrales al 3% trimestral.</p>
+            </button>
+            <button type="button" id="card-u3-7" onclick="mostrarEjercicioU3(7)" class="tarjeta">
+                <span class="tag-grupo"> Perpetua</span>
+                <h3>Ejercicio 7: Inversión Indefinida</h3>
+                <p>Pago anual vencido de $1,000 a perpetuidad al 5% anual.</p>
+            </button>
+            <button type="button" id="card-u3-8" onclick="mostrarEjercicioU3(8)" class="tarjeta">
+                <span class="tag-grupo"> Perpetua</span>
+                <h3>Ejercicio 8: Cuota de Fondo (A)</h3>
+                <p>Pago anual perpetuo generado por $2,500 al 6% anual.</p>
+            </button>
+            <button type="button" id="card-u3-9" onclick="mostrarEjercicioU3(9)" class="tarjeta">
+                <span class="tag-grupo"> Perpetua Diferida</span>
+                <h3>Ejercicio 9: Perpetuidad Diferida</h3>
+                <p>Renta de $3,000,000 diferida 24 meses al 2.5% mensual.</p>
+            </button>
+        </div>
+
+        <h2>5. Rentas Equivalentes (4 Ejercicios)</h2>
+        <div class="ejercicios-grid" id="grid-u3-g10">
+            <button type="button" id="card-u3-10" onclick="mostrarEjercicioU3(10)" class="tarjeta">
+                <span class="tag-grupo"> Equivalencia VA</span>
+                <h3>Ejercicio 10: Mensual a Trimestral</h3>
+                <p>24 pagos de $500 mensuales (12% cap. mes) a 8 trimestrales.</p>
+            </button>
+            <button type="button" id="card-u3-11" onclick="mostrarEjercicioU3(11)" class="tarjeta">
+                <span class="tag-grupo"> Refinanciamiento</span>
+                <h3>Ejercicio 11: Anual a Mensual</h3>
+                <p>4 pagos anuales de $3,600 refinanciados a 48 meses (10% TEA).</p>
+            </button>
+            <button type="button" id="card-u3-12" onclick="mostrarEjercicioU3(12)" class="tarjeta">
+                <span class="tag-grupo"> Equivalencia VF</span>
+                <h3>Ejercicio 12: Semestral a Mensual</h3>
+                <p>Depósitos semestrales de $1,800 por 3 años (9% cap. sem.) a mensual.</p>
+            </button>
+            <button type="button" id="card-u3-13" onclick="mostrarEjercicioU3(13)" class="tarjeta">
+                <span class="tag-grupo"> Anticipada a Vencida</span>
+                <h3>Ejercicio 13: Arrendamiento Mensual</h3>
+                <p>Renta anticipada de $1,200 (12 meses, 1.5% mes) a vencida.</p>
+            </button>
+        </div>
+
+        <!-- Contenedor Dinámico para cada ejercicio individual de la Unidad 3 -->
+        <div id="contenedor-u3" style="display:none; margin-top: 28px;"></div>
+    </section>
+
+</main>
+
+<script>
+    let semanaAbiertaActual = null;
+
+    function toggleSemana(num) {
+        const seccion = document.getElementById("semana-" + num);
+        const mensajeVacio = document.getElementById("mensaje-vacio");
+        const yaEstaAbierta = (semanaAbiertaActual === num);
+
+        ocultarTodo();
+
+        if (!yaEstaAbierta && seccion) {
+            if (mensajeVacio) mensajeVacio.style.display = "none";
+            seccion.classList.remove("seccion-oculta");
+            seccion.classList.add("seccion-visible");
+
+            const sideBtn = document.getElementById("side-btn-" + num);
+            const topBtn = document.getElementById("top-btn-" + num);
+            if (sideBtn) sideBtn.classList.add("activo");
+            if (topBtn) topBtn.classList.add("activo");
+
+            semanaAbiertaActual = num;
+        }
+    }
+
+    function ocultarTodo() {
+        cerrarEjercicioU3();
+
+        for (let i = 0; i <= 7; i++) {
+            const sec = document.getElementById("semana-" + i);
+            const sideBtn = document.getElementById("side-btn-" + i);
+            const topBtn = document.getElementById("top-btn-" + i);
+            if (sec) {
+                sec.classList.remove("seccion-visible");
+                sec.classList.add("seccion-oculta");
+            }
+            if (sideBtn) sideBtn.classList.remove("activo");
+            if (topBtn) topBtn.classList.remove("activo");
+        }
+        const mensajeVacio = document.getElementById("mensaje-vacio");
+        if (mensajeVacio) mensajeVacio.style.display = "block";
+        semanaAbiertaActual = null;
+    }
+
+    function renderVisual(targetId, titulo, nodos, barras) {
+        const visualEl = document.getElementById(targetId);
+        if (!visualEl) return;
+
+        const maxVal = Math.max(...barras.map(b => Math.abs(b.valor)), 1);
+
+        const nodosHtml = nodos.map(n => {
+            const clasePunto = n.tipo === "positivo" ? "positivo" : (n.tipo === "negativo" ? "negativo" : "");
+            return `
+                <div class="nodo">
+                    <div class="nodo-etiqueta-arriba">${n.arriba}</div>
+                    <div class="nodo-punto ${clasePunto}"></div>
+                    <div class="nodo-etiqueta-abajo">${n.abajo}</div>
+                </div>
+            `;
+        }).join("");
+
+        const barrasHtml = barras.map(b => {
+            const pct = Math.min(100, Math.max(4, (Math.abs(b.valor) / maxVal) * 100));
+            return `
+                <div class="barra-item">
+                    <div class="barra-label">${b.label}</div>
+                    <div class="barra-track">
+                        <div class="barra-fill" style="width:${pct.toFixed(1)}%; background:${b.color};"></div>
+                    </div>
+                    <div class="barra-valor">${b.textoValor}</div>
+                </div>
+            `;
+        }).join("");
+
+        visualEl.style.display = "block";
+        visualEl.innerHTML = `
+            <div class="visual-box">
+                <h4>${titulo}</h4>
+                <div class="timeline-wrap">
+                    <div class="timeline-track">
+                        <div class="timeline-line"></div>
+                        ${nodosHtml}
+                    </div>
+                </div>
+                <div class="barras-grid">${barrasHtml}</div>
+            </div>
+        `;
+    }
+
+    /* =========================================================================
+       UNIDAD 1: 1.1 INTERÉS SIMPLE, 1.2 DESCUENTO, 1.3 DIAGRAMA,
+                 1.4 ECUACIONES EQUIVALENTES, 1.5 ECUACIONES DE VALOR
+       ========================================================================= */
+    function actualizarCamposU1_1() {
+        const inc = document.getElementById("u1_1_incognita").value;
+        document.getElementById("box_u1_1_c").style.display = (inc === "C_desde_I" || inc === "C_desde_M") ? "none" : "block";
+        document.getElementById("box_u1_1_m").style.display = (inc === "C_desde_M") ? "block" : "none";
+        document.getElementById("box_u1_1_int").style.display = (inc === "i" || inc === "n" || inc === "C_desde_I") ? "block" : "none";
+        document.getElementById("box_u1_1_tasa").style.display = (inc === "i") ? "none" : "block";
+        const verTiempo = (inc !== "n");
+        document.getElementById("box_u1_1_anios").style.display = verTiempo ? "block" : "none";
+        document.getElementById("box_u1_1_meses").style.display = verTiempo ? "block" : "none";
+        document.getElementById("box_u1_1_dias").style.display = verTiempo ? "block" : "none";
+    }
+
+    function cargarCasoU1_1(caso) {
+        const sel = document.getElementById("u1_1_incognita");
+        if (caso === 1) {
+            sel.value = "i";
+            actualizarCamposU1_1();
+            document.getElementById("u1_1_c").value = 110000;
+            document.getElementById("u1_1_int").value = 39875;
+            document.getElementById("u1_1_anios").value = 2;
+            document.getElementById("u1_1_meses").value = 5;
+            document.getElementById("u1_1_dias").value = 0;
+        } else if (caso === 2) {
+            sel.value = "n";
+            actualizarCamposU1_1();
+            document.getElementById("u1_1_c").value = 85000;
+            document.getElementById("u1_1_int").value = 35700;
+            document.getElementById("u1_1_tasa").value = 21;
+        } else if (caso === 3) {
+            sel.value = "I_M";
+            actualizarCamposU1_1();
+            document.getElementById("u1_1_c").value = 40000;
+            document.getElementById("u1_1_tasa").value = 24;
+            document.getElementById("u1_1_anios").value = 1;
+            document.getElementById("u1_1_meses").value = 7;
+            document.getElementById("u1_1_dias").value = 21;
+        } else if (caso === 4) {
+            sel.value = "C_desde_I";
+            actualizarCamposU1_1();
+            document.getElementById("u1_1_int").value = 15000;
+            document.getElementById("u1_1_tasa").value = 12;
+            document.getElementById("u1_1_anios").value = 0;
+            document.getElementById("u1_1_meses").value = 10;
+            document.getElementById("u1_1_dias").value = 0;
+        }
+        resolverU1_1();
+    }
+
+    function resolverU1_1() {
+        const inc = document.getElementById("u1_1_incognita").value;
+        let C = parseFloat(document.getElementById("u1_1_c").value) || 0;
+        let M = parseFloat(document.getElementById("u1_1_m").value) || 0;
+        let I = parseFloat(document.getElementById("u1_1_int").value) || 0;
+        let tasaPct = parseFloat(document.getElementById("u1_1_tasa").value) || 0;
+        let i = tasaPct / 100;
+        const anios = parseFloat(document.getElementById("u1_1_anios").value) || 0;
+        const meses = parseFloat(document.getElementById("u1_1_meses").value) || 0;
+        const dias = parseFloat(document.getElementById("u1_1_dias").value) || 0;
+        let n = anios + (meses / 12) + (dias / 360);
+
+        let detalle = "";
+        if (inc === "I_M") {
+            I = C * i * n;
+            M = C + I;
+            detalle = `<code>I = ${C.toFixed(2)} × ${i.toFixed(4)} × ${n.toFixed(4)} = $${I.toFixed(2)}</code> | <code>M = $${M.toFixed(2)}</code>`;
+        } else if (inc === "i") {
+            i = (C * n) !== 0 ? I / (C * n) : 0;
+            tasaPct = i * 100;
+            M = C + I;
+            detalle = `<code>i = ${I.toFixed(2)} / (${C.toFixed(2)} × ${n.toFixed(4)}) = ${i.toFixed(4)} (${tasaPct.toFixed(2)}% anual)</code>`;
+        } else if (inc === "n") {
+            n = (C * i) !== 0 ? I / (C * i) : 0;
+            M = C + I;
+            detalle = `<code>n = ${I.toFixed(2)} / (${C.toFixed(2)} × ${i.toFixed(4)}) = ${n.toFixed(2)} años (${(n*12).toFixed(1)} meses)</code>`;
+        } else if (inc === "C_desde_I") {
+            C = (i * n) !== 0 ? I / (i * n) : 0;
+            M = C + I;
+            detalle = `<code>C = ${I.toFixed(2)} / (${i.toFixed(4)} × ${n.toFixed(4)}) = $${C.toFixed(2)}</code>`;
+        } else if (inc === "C_desde_M") {
+            C = (1 + i * n) !== 0 ? M / (1 + i * n) : 0;
+            I = M - C;
+            detalle = `<code>C = ${M.toFixed(2)} / (1 + ${i.toFixed(4)} × ${n.toFixed(4)}) = $${C.toFixed(2)}</code>`;
+        }
+
+        const res = document.getElementById("res_u1_1");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — 1.1 Interés Simple</h3>
+            <p><b>Capital (C):</b> $${C.toFixed(2)} &nbsp;|&nbsp; <b>Interés (I):</b> $${I.toFixed(2)} &nbsp;|&nbsp; <b>Monto (M):</b> $${M.toFixed(2)}</p>
+            <p><b>Tasa Anual (i):</b> ${tasaPct.toFixed(2)}% &nbsp;|&nbsp; <b>Plazo (n):</b> ${n.toFixed(4)} años</p>
+            <div class="proceso-pasos"><h4>Fórmula Aplicada</h4><ol><li>${detalle}</li></ol></div>
+        `;
+
+        renderVisual("vis_u1_1", "1.1 Evolución de Capital e Interés Simple", [
+            { arriba: `Capital: $${C.toFixed(2)}`, abajo: "Inicio (t = 0)", tipo: "positivo" },
+            { arriba: `i = ${tasaPct.toFixed(2)}%`, abajo: `n = ${n.toFixed(2)} años`, tipo: "" },
+            { arriba: `Monto: $${M.toFixed(2)}`, abajo: "Vencimiento", tipo: "positivo" }
+        ], [
+            { label: "Capital (C)", valor: C, textoValor: `$${C.toFixed(2)}`, color: "#6366f1" },
+            { label: "Interés (I)", valor: I, textoValor: `$${I.toFixed(2)}`, color: "#16a34a" },
+            { label: "Monto Final (M)", valor: M, textoValor: `$${M.toFixed(2)}`, color: "#a855f7" }
+        ]);
+    }
+
+    function cargarCasoU1_2(tipo, f, tasa, meses) {
+        document.getElementById("u1_2_tipo").value = tipo;
+        document.getElementById("u1_2_f").value = f;
+        document.getElementById("u1_2_tasa").value = tasa;
+        document.getElementById("u1_2_meses").value = meses;
+        resolverU1_2();
+    }
+
+    function resolverU1_2() {
+        const tipo = document.getElementById("u1_2_tipo").value;
+        const F = parseFloat(document.getElementById("u1_2_f").value) || 0;
+        const tasaPct = parseFloat(document.getElementById("u1_2_tasa").value) || 0;
+        const meses = parseFloat(document.getElementById("u1_2_meses").value) || 0;
+        const n = meses / 12;
+        const r = tasaPct / 100;
+
+        let D = 0, P = 0, tasaRealPct = tasaPct, pasos = "";
+        if (tipo === "comercial") {
+            D = F * r * n;
+            P = F - D;
+            const denom = 1 - r * n;
+            tasaRealPct = denom > 0 ? (r / denom) * 100 : 0;
+            pasos = `
+                <li><code>D = F × d × n = ${F.toFixed(2)} × ${r.toFixed(4)} × (${meses}/12) = $${D.toFixed(2)}</code></li>
+                <li><code>P = F − D = ${F.toFixed(2)} − ${D.toFixed(2)} = $${P.toFixed(2)}</code></li>
+                <li>Tasa de interés real al vencimiento: <code>i = d / (1 − d·n) = ${tasaRealPct.toFixed(2)}% anual</code></li>
+            `;
+        } else {
+            P = F / (1 + r * n);
+            D = F - P;
+            pasos = `
+                <li><code>VP = F / (1 + i × n) = ${F.toFixed(2)} / (1 + ${r.toFixed(4)} × (${meses}/12)) = $${P.toFixed(2)}</code></li>
+                <li><code>D<sub>racional</sub> = F − VP = ${F.toFixed(2)} − ${P.toFixed(2)} = $${D.toFixed(2)}</code></li>
+            `;
+        }
+
+        const res = document.getElementById("res_u1_2");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — 1.2 Descuento Simple (${tipo === "comercial" ? "Comercial" : "Racional"})</h3>
+            <p><b>Descuento Aplicado (D):</b> $${D.toFixed(2)} &nbsp;|&nbsp; <b>Valor Líquido / Presente (P):</b> $${P.toFixed(2)}</p>
+            ${tipo === "comercial" ? `<p><b>Tasa de Interés Real Equivalente al Vencimiento:</b> ${tasaRealPct.toFixed(2)}% anual</p>` : ""}
+            <div class="proceso-pasos"><h4>Procedimiento</h4><ol>${pasos}</ol></div>
+        `;
+
+        renderVisual("vis_u1_2", "1.2 Descuento Simple vs. Valor Nominal", [
+            { arriba: `Líquido (P): $${P.toFixed(2)}`, abajo: "Hoy", tipo: "positivo" },
+            { arriba: `Desc (D): -$${D.toFixed(2)}`, abajo: `${meses} meses`, tipo: "negativo" },
+            { arriba: `Nominal (F): $${F.toFixed(2)}`, abajo: "Vencimiento", tipo: "" }
+        ], [
+            { label: "Capital Líquido (P)", valor: P, textoValor: `$${P.toFixed(2)}`, color: "#16a34a" },
+            { label: "Descuento (D)", valor: D, textoValor: `$${D.toFixed(2)}`, color: "#dc2626" },
+            { label: "Valor Nominal (F)", valor: F, textoValor: `$${F.toFixed(2)}`, color: "#6366f1" }
+        ]);
+    }
+
+    function seleccionarCasoDiagrama(c) {
+        document.getElementById("simulador-diagrama-1").style.display = (c === 1) ? "block" : "none";
+        document.getElementById("simulador-diagrama-2").style.display = (c === 2) ? "block" : "none";
+        if (c === 1) resolverU1_3A();
+        if (c === 2) resolverU1_3B();
+    }
+
+    function resolverU1_3A() {
+        const m1 = parseFloat(document.getElementById("u1_3a_m1").value) || 0;
+        const d1 = parseFloat(document.getElementById("u1_3a_d1").value) || 0;
+        const m2 = parseFloat(document.getElementById("u1_3a_m2").value) || 0;
+        const d2 = parseFloat(document.getElementById("u1_3a_d2").value) || 0;
+        const m3 = parseFloat(document.getElementById("u1_3a_m3").value) || 0;
+        const d3 = parseFloat(document.getElementById("u1_3a_d3").value) || 0;
+        const i = (parseFloat(document.getElementById("u1_3a_i").value) || 0) / 100;
+
+        const c1 = m1 / (1 + i * (d1 / 360));
+        const c2 = m2 / (1 + i * (d2 / 360));
+        const c3 = m3 / (1 + i * (d3 / 360));
+        const total = c1 + c2 + c3;
+
+        const res = document.getElementById("res_u1_3a");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — 1.3 Diagrama de Tiempo (Descuento a Fecha Focal Inicial)</h3>
+            <p><b>C₁:</b> $${c1.toFixed(2)} &nbsp;|&nbsp; <b>C₂:</b> $${c2.toFixed(2)} &nbsp;|&nbsp; <b>C₃:</b> $${c3.toFixed(2)}</p>
+            <p><b>Capital Total a Invertir Hoy:</b> $${total.toFixed(2)}</p>
+        `;
+
+        renderVisual("vis_u1_3a", "1.3 Diagrama de Tiempo — Tres Montos Futuros", [
+            { arriba: `Invierte: -$${total.toFixed(2)}`, abajo: "Día 0 (FF)", tipo: "negativo" },
+            { arriba: `+$${m1.toFixed(2)}`, abajo: `Día ${d1}`, tipo: "positivo" },
+            { arriba: `+$${m2.toFixed(2)}`, abajo: `Día ${d2}`, tipo: "positivo" },
+            { arriba: `+$${m3.toFixed(2)}`, abajo: `Día ${d3}`, tipo: "positivo" }
+        ], [
+            { label: "VP Flujo 1 (C₁)", valor: c1, textoValor: `$${c1.toFixed(2)}`, color: "#6366f1" },
+            { label: "VP Flujo 2 (C₂)", valor: c2, textoValor: `$${c2.toFixed(2)}`, color: "#a855f7" },
+            { label: "VP Flujo 3 (C₃)", valor: c3, textoValor: `$${c3.toFixed(2)}`, color: "#ec4899" },
+            { label: "Inversión Total", valor: total, textoValor: `$${total.toFixed(2)}`, color: "#16a34a" }
+        ]);
+    }
+
+    function resolverU1_3B() {
+        const dep1 = parseFloat(document.getElementById("u1_3b_dep1").value) || 0;
+        const dias1 = parseFloat(document.getElementById("u1_3b_dias1").value) || 0;
+        const ret1 = parseFloat(document.getElementById("u1_3b_ret1").value) || 0;
+        const dias2 = parseFloat(document.getElementById("u1_3b_dias2").value) || 0;
+        const dep2 = parseFloat(document.getElementById("u1_3b_dep2").value) || 0;
+        const dias3 = parseFloat(document.getElementById("u1_3b_dias3").value) || 0;
+        const i = (parseFloat(document.getElementById("u1_3b_i").value) || 0) / 100;
+
+        const mDep1 = dep1 * (1 + i * (dias1 / 360));
+        const mRet1 = ret1 * (1 + i * (dias2 / 360));
+        const mDep2 = dep2 * (1 + i * (dias3 / 360));
+        const saldo = (mDep1 + mDep2) - mRet1;
+
+        const res = document.getElementById("res_u1_3b");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — 1.3 Diagrama de Tiempo (Entradas y Salidas en FF)</h3>
+            <p><b>Depósitos Acumulados:</b> $${(mDep1 + mDep2).toFixed(2)} &nbsp;|&nbsp; <b>Retiro Equivalente:</b> $${mRet1.toFixed(2)}</p>
+            <p><b>Saldo Disponible en Fecha Focal:</b> $${saldo.toFixed(2)}</p>
+        `;
+
+        renderVisual("vis_u1_3b", "1.3 Diagrama de Tiempo — Depósitos (+) y Retiros (−)", [
+            { arriba: `+$${dep1.toFixed(2)}`, abajo: `Falta ${dias1}d`, tipo: "positivo" },
+            { arriba: `-$${ret1.toFixed(2)}`, abajo: `Falta ${dias2}d`, tipo: "negativo" },
+            { arriba: `+$${dep2.toFixed(2)}`, abajo: `Falta ${dias3}d`, tipo: "positivo" },
+            { arriba: `Saldo: $${saldo.toFixed(2)}`, abajo: "Fecha Focal", tipo: "positivo" }
+        ], [
+            { label: "Depósito 1 Acum.", valor: mDep1, textoValor: `$${mDep1.toFixed(2)}`, color: "#16a34a" },
+            { label: "Depósito 2 Acum.", valor: mDep2, textoValor: `$${mDep2.toFixed(2)}`, color: "#6366f1" },
+            { label: "Retiro Acumulado", valor: mRet1, textoValor: `-$${mRet1.toFixed(2)}`, color: "#dc2626" },
+            { label: "Saldo Neto FF", valor: saldo, textoValor: `$${saldo.toFixed(2)}`, color: "#a855f7" }
+        ]);
+    }
+
+    function cargarCasoU1_4(i2, p2, p1) {
+        document.getElementById("u1_4_i2").value = i2;
+        document.getElementById("u1_4_p2").value = p2;
+        document.getElementById("u1_4_p1").value = p1;
+        resolverU1_4();
+    }
+
+    function resolverU1_4() {
+        const i2Pct = parseFloat(document.getElementById("u1_4_i2").value) || 0;
+        const p2 = parseFloat(document.getElementById("u1_4_p2").value) || 1;
+        const p1 = parseFloat(document.getElementById("u1_4_p1").value) || 1;
+        const C = parseFloat(document.getElementById("u1_4_cap").value) || 10000;
+
+        const i2 = i2Pct / 100;
+        const tea = Math.pow(1 + (i2 / p2), p2) - 1;
+        const i1 = p1 * (Math.pow(1 + tea, 1 / p1) - 1);
+        const mConocido = C * Math.pow(1 + (i2 / p2), p2);
+        const mEquiv = C * Math.pow(1 + (i1 / p1), p1);
+
+        const res = document.getElementById("res_u1_4");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — 1.4 Ecuaciones Equivalentes</h3>
+            <p><b>Tasa Equivalente Buscada (i₁):</b> ${(i1 * 100).toFixed(4)}% anual (cap. ${p1} veces/año)</p>
+            <p><b>Tasa Efectiva Anual (TEA):</b> ${(tea * 100).toFixed(4)}% &nbsp;|&nbsp; <b>Monto Comprobado en 1 Año:</b> $${mEquiv.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Ecuación de Equivalencia</h4>
+                <ol>
+                    <li><code>(1 + i₁/${p1})^${p1} = (1 + ${i2.toFixed(4)}/${p2})^${p2} = ${(1 + tea).toFixed(6)}</code></li>
+                    <li><code>i₁ = ${p1} × [${(1 + tea).toFixed(6)}^(1/${p1}) − 1] = ${(i1 * 100).toFixed(4)}%</code></li>
+                    <li>Comprobación con C = $${C.toFixed(2)}: <code>M₁ = $${mEquiv.toFixed(2)} = M₂ = $${mConocido.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+
+        renderVisual("vis_u1_4", "1.4 Comprobación de Equivalencia Financiera (1 Año)", [
+            { arriba: `Capital: $${C.toFixed(2)}`, abajo: "t = 0", tipo: "positivo" },
+            { arriba: `${i2Pct.toFixed(2)}% (p=${p2})`, abajo: `${(i1*100).toFixed(2)}% (p=${p1})`, tipo: "" },
+            { arriba: `Monto Igual: $${mEquiv.toFixed(2)}`, abajo: "Año 1", tipo: "positivo" }
+        ], [
+            { label: `Tasa Original (p=${p2})`, valor: i2Pct, textoValor: `${i2Pct.toFixed(3)}%`, color: "#6366f1" },
+            { label: `Tasa Equivalente (p=${p1})`, valor: i1 * 100, textoValor: `${(i1*100).toFixed(3)}%`, color: "#16a34a" },
+            { label: "Tasa Efectiva (TEA)", valor: tea * 100, textoValor: `${(tea*100).toFixed(3)}%`, color: "#a855f7" }
+        ]);
+    }
+
+    function cambiarRegimenU1_5() {
+        const reg = document.getElementById("u1_5_regimen").value;
+        if (reg === "simple") {
+            document.getElementById("lbl_u1_5_d1").innerText = "Deuda 1 en Mes 6 ($)";
+            document.getElementById("u1_5_d1").value = 1060;
+            document.getElementById("box_u1_5_d2").style.display = "block";
+            document.getElementById("u1_5_d2").value = 2500;
+            document.getElementById("lbl_u1_5_tasa").innerText = "Tasa Simple Anual (%)";
+            document.getElementById("u1_5_tasa").value = 5;
+            document.getElementById("lbl_u1_5_p1").innerText = "Pago 1 Hoy ($)";
+            document.getElementById("u1_5_p1").value = 2000;
+            document.getElementById("box_u1_5_p2").style.display = "none";
+            document.getElementById("box_u1_5_ff").style.display = "none";
+        } else {
+            document.getElementById("lbl_u1_5_d1").innerText = "Deuda Inicial Hoy ($)";
+            document.getElementById("u1_5_d1").value = 78000;
+            document.getElementById("box_u1_5_d2").style.display = "none";
+            document.getElementById("lbl_u1_5_tasa").innerText = "Tasa Mensual (%)";
+            document.getElementById("u1_5_tasa").value = 2;
+            document.getElementById("lbl_u1_5_p1").innerText = "Pago 1 en Mes 1.5 ($)";
+            document.getElementById("u1_5_p1").value = 18000;
+            document.getElementById("box_u1_5_p2").style.display = "block";
+            document.getElementById("u1_5_p2").value = 30000;
+            document.getElementById("box_u1_5_ff").style.display = "block";
+        }
+    }
+
+    function cargarCasoU1_5(caso) {
+        const sel = document.getElementById("u1_5_regimen");
+        if (caso === "simple") {
+            sel.value = "simple";
+            cambiarRegimenU1_5();
+        } else {
+            sel.value = "compuesto";
+            cambiarRegimenU1_5();
+            document.getElementById("u1_5_ff").value = (caso === "comp_ff4") ? "4" : "8";
+        }
+        resolverU1_5();
+    }
+
+    function resolverU1_5() {
+        const reg = document.getElementById("u1_5_regimen").value;
+        const d1 = parseFloat(document.getElementById("u1_5_d1").value) || 0;
+        const tasaPct = parseFloat(document.getElementById("u1_5_tasa").value) || 0;
+        const i = tasaPct / 100;
+        const p1 = parseFloat(document.getElementById("u1_5_p1").value) || 0;
+
+        const res = document.getElementById("res_u1_5");
+        res.style.display = "block";
+
+        if (reg === "simple") {
+            const d2 = parseFloat(document.getElementById("u1_5_d2").value) || 0;
+            const deudasFF = d1 * (1 + i * 0.5) + d2 * (1 + i * 0.25);
+            const pago1FF = p1 * (1 + i * 1);
+            const X = deudasFF - pago1FF;
+
+            res.innerHTML = `
+                <h3>Resultados — 1.5 Ecuación de Valor en Interés Simple (FF: Mes 12)</h3>
+                <p><b>Pago Único Final (X en Mes 12):</b> $${X.toFixed(2)}</p>
+                <div class="proceso-pasos">
+                    <h4>Ecuación en Fecha Focal (Mes 12)</h4>
+                    <ol>
+                        <li><code>Obligaciones = ${d1}(1 + ${i}×6/12) + ${d2}(1 + ${i}×3/12) = $${deudasFF.toFixed(2)}</code></li>
+                        <li><code>Pagos = ${p1}(1 + ${i}×1) + X = $${pago1FF.toFixed(2)} + X</code></li>
+                        <li><code>X = $${deudasFF.toFixed(2)} − $${pago1FF.toFixed(2)} = $${X.toFixed(2)}</code></li>
+                    </ol>
+                </div>
+            `;
+
+            renderVisual("vis_u1_5", "1.5 Ecuación de Valor Simple — FF Mes 12", [
+                { arriba: `Pago 1: -$${p1.toFixed(2)}`, abajo: "Mes 0", tipo: "negativo" },
+                { arriba: `Deuda 1: +$${d1.toFixed(2)}`, abajo: "Mes 6", tipo: "positivo" },
+                { arriba: `Deuda 2: +$${d2.toFixed(2)}`, abajo: "Mes 9", tipo: "positivo" },
+                { arriba: `Pago X: -$${X.toFixed(2)}`, abajo: "Mes 12 (FF)", tipo: "negativo" }
+            ], [
+                { label: "Total Deudas FF", valor: deudasFF, textoValor: `$${deudasFF.toFixed(2)}`, color: "#6366f1" },
+                { label: "Pago 1 en FF", valor: pago1FF, textoValor: `$${pago1FF.toFixed(2)}`, color: "#a855f7" },
+                { label: "Pago Final (X)", valor: X, textoValor: `$${X.toFixed(2)}`, color: "#16a34a" }
+            ]);
+        } else {
+            const p2 = parseFloat(document.getElementById("u1_5_p2").value) || 0;
+            const ff = parseInt(document.getElementById("u1_5_ff").value);
+            let X = 0, eq = "";
+
+            if (ff === 8) {
+                X = (d1 * Math.pow(1 + i, 8)) - (p1 * Math.pow(1 + i, 6.5) + p2 * Math.pow(1 + i, 4));
+                eq = `<code>${d1}(1 + ${i})^8 = ${p1}(1 + ${i})^6.5 + ${p2}(1 + ${i})^4 + X &rArr; X = $${X.toFixed(2)}</code>`;
+            } else {
+                X = ((d1 * Math.pow(1 + i, 4)) - (p1 * Math.pow(1 + i, 2.5) + p2)) / Math.pow(1 + i, -4);
+                eq = `<code>${d1}(1 + ${i})^4 = ${p1}(1 + ${i})^2.5 + ${p2} + X(1 + ${i})^-4 &rArr; X = $${X.toFixed(2)}</code>`;
+            }
+
+            const intTotal = (p1 + p2 + X) - d1;
+            res.innerHTML = `
+                <h3>Resultados — 1.5 Ecuación de Valor Compuesto (FF: Mes ${ff})</h3>
+                <p><b>Tercer Pago (X en Mes 8):</b> $${X.toFixed(2)} &nbsp;|&nbsp; <b>Interés Total Pagado:</b> $${intTotal.toFixed(2)}</p>
+                <div class="proceso-pasos"><h4>Ecuación en Fecha Focal</h4><ol><li>${eq}</li></ol></div>
+            `;
+
+            renderVisual("vis_u1_5", `1.5 Ecuación de Valor Compuesto — FF Mes ${ff}`, [
+                { arriba: `Deuda: +$${d1.toFixed(2)}`, abajo: "Mes 0", tipo: "positivo" },
+                { arriba: `P1: -$${p1.toFixed(2)}`, abajo: "Mes 1.5", tipo: "negativo" },
+                { arriba: `P2: -$${p2.toFixed(2)}`, abajo: "Mes 4", tipo: "negativo" },
+                { arriba: `X: -$${X.toFixed(2)}`, abajo: "Mes 8", tipo: "negativo" }
+            ], [
+                { label: "Deuda Original", valor: d1, textoValor: `$${d1.toFixed(2)}`, color: "#6366f1" },
+                { label: "Pago 1", valor: p1, textoValor: `$${p1.toFixed(2)}`, color: "#ec4899" },
+                { label: "Pago 2", valor: p2, textoValor: `$${p2.toFixed(2)}`, color: "#a855f7" },
+                { label: "Pago Final (X)", valor: X, textoValor: `$${X.toFixed(2)}`, color: "#16a34a" }
+            ]);
+        }
+    }
+
+    /* =========================================================================
+       UNIDAD 2: INTERÉS COMPUESTO, TASAS Y ECUACIONES DE VALOR EQUIVALENTE
+       ========================================================================= */
+    function toggleCamposU2_IC() {
+        const inc = document.getElementById("u2_ic_inc").value;
+        document.getElementById("box_u2_ic_c").style.display = (inc === "monto") ? "block" : "none";
+        document.getElementById("box_u2_ic_m").style.display = (inc === "capital") ? "block" : "none";
+    }
+
+    function cargarCasoU2_IC(inc, val, i, p, n) {
+        document.getElementById("u2_ic_inc").value = inc;
+        toggleCamposU2_IC();
+        if (inc === "monto") {
+            document.getElementById("u2_ic_c").value = val;
+        } else {
+            document.getElementById("u2_ic_m").value = val;
+        }
+        document.getElementById("u2_ic_i").value = i;
+        document.getElementById("u2_ic_p").value = p;
+        document.getElementById("u2_ic_n").value = n;
+        resolverU2_IC();
+    }
+
+    function resolverU2_IC() {
+        const inc = document.getElementById("u2_ic_inc").value;
+        const iAnual = (parseFloat(document.getElementById("u2_ic_i").value) || 0) / 100;
+        const p = parseFloat(document.getElementById("u2_ic_p").value) || 1;
+        const n = parseFloat(document.getElementById("u2_ic_n").value) || 0;
+
+        const ip = iAnual / p;
+        const np = Math.round(n * p * 10000) / 10000;
+        let C = 0, M = 0, I = 0, formulaTxt = "";
+
+        if (inc === "monto") {
+            C = parseFloat(document.getElementById("u2_ic_c").value) || 0;
+            M = C * Math.pow(1 + ip, np);
+            I = M - C;
+            formulaTxt = `<code>M = ${C.toFixed(2)} × (1 + ${iAnual.toFixed(4)}/${p})^${np} = $${M.toFixed(2)}</code>`;
+        } else {
+            M = parseFloat(document.getElementById("u2_ic_m").value) || 0;
+            C = M / Math.pow(1 + ip, np);
+            I = M - C;
+            formulaTxt = `<code>C = ${M.toFixed(2)} / (1 + ${iAnual.toFixed(4)}/${p})^${np} = $${C.toFixed(2)}</code>`;
+        }
+
+        const maxFilas = Math.min(12, Math.max(1, Math.round(np)));
+        let saldo = C;
+        let filasTabla = "";
+        for (let k = 1; k <= maxFilas; k++) {
+            const intPer = saldo * ip;
+            const saldoFin = saldo + intPer;
+            filasTabla += `
+                <tr>
+                    <td>${k}</td>
+                    <td>$${saldo.toFixed(2)}</td>
+                    <td>$${intPer.toFixed(2)}</td>
+                    <td>$${saldoFin.toFixed(2)}</td>
+                </tr>
+            `;
+            saldo = saldoFin;
+        }
+
+        const res = document.getElementById("res_u2_ic");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — 2.1 Interés Compuesto</h3>
+            <p><b>Capital Inicial (C):</b> $${C.toFixed(2)} &nbsp;|&nbsp; <b>Interés Compuesto (I):</b> $${I.toFixed(2)} &nbsp;|&nbsp; <b>Monto Acumulado (M):</b> $${M.toFixed(2)}</p>
+            <p><b>Tasa por Periodo (i/p):</b> ${(ip * 100).toFixed(4)}% &nbsp;|&nbsp; <b>Total de Periodos (np):</b> ${np}</p>
+            <div class="proceso-pasos">
+                <h4>Desarrollo</h4>
+                <ol>
+                    <li>${formulaTxt}</li>
+                    <li><code>I = M − C = $${M.toFixed(2)} − $${C.toFixed(2)} = $${I.toFixed(2)}</code></li>
+                </ol>
+            </div>
+            <div class="tabla-wrap">
+                <table class="tabla-datos">
+                    <thead>
+                        <tr>
+                            <th>Periodo</th>
+                            <th>Saldo Inicial</th>
+                            <th>Interés del Periodo</th>
+                            <th>Monto Capitalizado</th>
+                        </tr>
+                    </thead>
+                    <tbody>${filasTabla}</tbody>
+                </table>
+            </div>
+        `;
+
+        renderVisual("vis_u2_ic", "2.1 Capitalización Compuesta", [
+            { arriba: `C: $${C.toFixed(2)}`, abajo: "Inicio (t = 0)", tipo: "positivo" },
+            { arriba: `i/p = ${(ip*100).toFixed(2)}%`, abajo: `np = ${np} periodos`, tipo: "" },
+            { arriba: `M: $${M.toFixed(2)}`, abajo: `Año ${n}`, tipo: "positivo" }
+        ], [
+            { label: "Capital Inicial (C)", valor: C, textoValor: `$${C.toFixed(2)}`, color: "#6366f1" },
+            { label: "Interés Compuesto (I)", valor: I, textoValor: `$${I.toFixed(2)}`, color: "#ec4899" },
+            { label: "Monto Final (M)", valor: M, textoValor: `$${M.toFixed(2)}`, color: "#16a34a" }
+        ]);
+    }
+
+    function cargarCasoU2_Tasas(orig, p1, p2) {
+        document.getElementById("u2_tasa_orig").value = orig;
+        document.getElementById("u2_tasa_p1").value = p1;
+        document.getElementById("u2_tasa_p2").value = p2;
+        resolverU2_Tasas();
+    }
+
+    function resolverU2_Tasas() {
+        const i1Pct = parseFloat(document.getElementById("u2_tasa_orig").value) || 0;
+        const p1 = parseFloat(document.getElementById("u2_tasa_p1").value) || 1;
+        const p2 = parseFloat(document.getElementById("u2_tasa_p2").value) || 1;
+
+        const i1 = i1Pct / 100;
+        const tea = Math.pow(1 + (i1 / p1), p1) - 1;
+        const i2 = p2 * (Math.pow(1 + tea, 1 / p2) - 1);
+
+        const res = document.getElementById("res_u2_tasas");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — 2.2 Tasas Equivalentes, Efectiva y Nominal</h3>
+            <p><b>Tasa Nominal Original:</b> ${i1Pct.toFixed(4)}% (p₁ = ${p1}) &nbsp;|&nbsp; <b>Tasa Efectiva Anual (TEA):</b> ${(tea * 100).toFixed(4)}%</p>
+            <p><b>Tasa Nominal Equivalente Destino:</b> ${(i2 * 100).toFixed(4)}% (capitalizable p₂ = ${p2} veces/año)</p>
+            <div class="proceso-pasos">
+                <h4>Ecuaciones de Equivalencia</h4>
+                <ol>
+                    <li><b>Tasa Efectiva Anual (TEA):</b> <code>TEA = (1 + ${i1.toFixed(4)}/${p1})^${p1} − 1 = ${(tea * 100).toFixed(4)}%</code></li>
+                    <li><b>Igualación de Montos:</b> <code>(1 + i₂/${p2})^${p2} = ${(1 + tea).toFixed(6)}</code></li>
+                    <li><b>Despeje Tasa Equivalente:</b> <code>i₂ = ${p2} × [${(1 + tea).toFixed(6)}^(1/${p2}) − 1] = ${(i2 * 100).toFixed(4)}%</code></li>
+                </ol>
+            </div>
+        `;
+
+        renderVisual("vis_u2_tasas", "2.2 Comparativa: Nominal Origen, TEA y Nominal Equivalente", [
+            { arriba: `Nominal 1: ${i1Pct.toFixed(2)}%`, abajo: `p₁ = ${p1}`, tipo: "" },
+            { arriba: `TEA: ${(tea*100).toFixed(2)}%`, abajo: "Efectiva Anual", tipo: "positivo" },
+            { arriba: `Nominal 2: ${(i2*100).toFixed(2)}%`, abajo: `p₂ = ${p2}`, tipo: "positivo" }
+        ], [
+            { label: `Tasa Nominal (p₁=${p1})`, valor: i1Pct, textoValor: `${i1Pct.toFixed(3)}%`, color: "#6366f1" },
+            { label: `Tasa Equiv. (p₂=${p2})`, valor: i2 * 100, textoValor: `${(i2*100).toFixed(3)}%`, color: "#16a34a" },
+            { label: "Tasa Efectiva (TEA)", valor: tea * 100, textoValor: `${(tea*100).toFixed(3)}%`, color: "#a855f7" }
+        ]);
+    }
+
+    function cargarCasoU2_EV(caso) {
+        if (caso === "ej3_s5") {
+            document.getElementById("u2_ev_d1").value = 3000;
+            document.getElementById("u2_ev_td1").value = 0;
+            document.getElementById("u2_ev_d2").value = 2000;
+            document.getElementById("u2_ev_td2").value = 2;
+            document.getElementById("u2_ev_p1").value = 2000;
+            document.getElementById("u2_ev_tp1").value = 0;
+            document.getElementById("u2_ev_p2").value = 0;
+            document.getElementById("u2_ev_tp2").value = 0;
+            document.getElementById("u2_ev_tx").value = 3;
+            document.getElementById("u2_ev_ff").value = 3;
+            document.getElementById("u2_ev_i").value = 2;
+        } else if (caso === "abreu_ff8" || caso === "abreu_ff4") {
+            document.getElementById("u2_ev_d1").value = 78000;
+            document.getElementById("u2_ev_td1").value = 0;
+            document.getElementById("u2_ev_d2").value = 0;
+            document.getElementById("u2_ev_td2").value = 0;
+            document.getElementById("u2_ev_p1").value = 18000;
+            document.getElementById("u2_ev_tp1").value = 1.5;
+            document.getElementById("u2_ev_p2").value = 30000;
+            document.getElementById("u2_ev_tp2").value = 4;
+            document.getElementById("u2_ev_tx").value = 8;
+            document.getElementById("u2_ev_ff").value = (caso === "abreu_ff4") ? 4 : 8;
+            document.getElementById("u2_ev_i").value = 2;
+        }
+        resolverU2_EV();
+    }
+
+    function resolverU2_EV() {
+        const d1 = parseFloat(document.getElementById("u2_ev_d1").value) || 0;
+        const td1 = parseFloat(document.getElementById("u2_ev_td1").value) || 0;
+        const d2 = parseFloat(document.getElementById("u2_ev_d2").value) || 0;
+        const td2 = parseFloat(document.getElementById("u2_ev_td2").value) || 0;
+        const p1 = parseFloat(document.getElementById("u2_ev_p1").value) || 0;
+        const tp1 = parseFloat(document.getElementById("u2_ev_tp1").value) || 0;
+        const p2 = parseFloat(document.getElementById("u2_ev_p2").value) || 0;
+        const tp2 = parseFloat(document.getElementById("u2_ev_tp2").value) || 0;
+        const tx = parseFloat(document.getElementById("u2_ev_tx").value) || 0;
+        const ff = parseFloat(document.getElementById("u2_ev_ff").value) || 0;
+        const i = (parseFloat(document.getElementById("u2_ev_i").value) || 0) / 100;
+
+        const deudasFF = d1 * Math.pow(1 + i, ff - td1) + d2 * Math.pow(1 + i, ff - td2);
+        const pagosConocidosFF = p1 * Math.pow(1 + i, ff - tp1) + p2 * Math.pow(1 + i, ff - tp2);
+        const factorX = Math.pow(1 + i, ff - tx);
+        const X = (deudasFF - pagosConocidosFF) / factorX;
+
+        const res = document.getElementById("res_u2_ev");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — 2.3 Ecuación de Valor Equivalente (FF: Mes ${ff})</h3>
+            <p><b>Pago Incógnita (X en el Mes ${tx}):</b> $${X.toFixed(2)}</p>
+            <p><b>Total Obligaciones en FF:</b> $${deudasFF.toFixed(2)} &nbsp;|&nbsp; <b>Pagos Previos en FF:</b> $${pagosConocidosFF.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Ecuación Planteada en la Fecha Focal (Mes ${ff})</h4>
+                <ol>
+                    <li><code>Obligaciones_FF = ${d1}(1+${i})^(${ff - td1}) + ${d2}(1+${i})^(${ff - td2}) = $${deudasFF.toFixed(2)}</code></li>
+                    <li><code>Pagos_FF = ${p1}(1+${i})^(${ff - tp1}) + ${p2}(1+${i})^(${ff - tp2}) + X(1+${i})^(${ff - tx})</code></li>
+                    <li><code>X = ($${deudasFF.toFixed(2)} − $${pagosConocidosFF.toFixed(2)}) / (1+${i})^(${ff - tx}) = $${X.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+
+        let nodos = [];
+        if (d1 > 0) nodos.push({ arriba: `Deuda 1: +$${d1.toFixed(2)}`, abajo: `Mes ${td1}`, tipo: "positivo" });
+        if (d2 > 0) nodos.push({ arriba: `Deuda 2: +$${d2.toFixed(2)}`, abajo: `Mes ${td2}`, tipo: "positivo" });
+        if (p1 > 0) nodos.push({ arriba: `Pago 1: -$${p1.toFixed(2)}`, abajo: `Mes ${tp1}`, tipo: "negativo" });
+        if (p2 > 0) nodos.push({ arriba: `Pago 2: -$${p2.toFixed(2)}`, abajo: `Mes ${tp2}`, tipo: "negativo" });
+        nodos.push({ arriba: `Pago X: -$${X.toFixed(2)}`, abajo: `Mes ${tx} (FF=${ff})`, tipo: "negativo" });
+
+        renderVisual("vis_u2_ev", `2.3 Diagrama de Flujo y Equivalencia en FF = Mes ${ff}`, nodos, [
+            { label: "Obligaciones en FF", valor: deudasFF, textoValor: `$${deudasFF.toFixed(2)}`, color: "#6366f1" },
+            { label: "Pagos Previos en FF", valor: pagosConocidosFF, textoValor: `$${pagosConocidosFF.toFixed(2)}`, color: "#a855f7" },
+            { label: `Pago Incógnita (X)`, valor: X, textoValor: `$${X.toFixed(2)}`, color: "#16a34a" }
+        ]);
+    }
+
+    /* =========================================================================
+       UNIDAD 3: ANUALIDADES Y TIPOS (INTRO) + 5 DOCUMENTOS (13 EJERCICIOS)
+       ========================================================================= */
+    function cargarEjercicioIntroU3(tipo, renta, tasa, anios, p) {
+        document.getElementById("u3_intro_tipo").value = tipo;
+        document.getElementById("u3_intro_renta").value = renta;
+        document.getElementById("u3_intro_tasa").value = tasa;
+        document.getElementById("u3_intro_anios").value = anios;
+        document.getElementById("u3_intro_p").value = p;
+        calcularIntroU3Anualidad();
+    }
+
+    function calcularIntroU3Anualidad() {
+        const tipo = document.getElementById("u3_intro_tipo").value;
+        const R = parseFloat(document.getElementById("u3_intro_renta").value) || 0;
+        const tasaAnual = (parseFloat(document.getElementById("u3_intro_tasa").value) || 0) / 100;
+        const anios = parseFloat(document.getElementById("u3_intro_anios").value) || 0;
+        const p = parseFloat(document.getElementById("u3_intro_p").value) || 1;
+
+        const ip = tasaAnual / p;
+        const np = anios * p;
+        const factorAnticipado = (tipo === "anticipada") ? (1 + ip) : 1;
+
+        let C = 0;
+        let M = 0;
+        if (ip === 0) {
+            C = R * np;
+            M = R * np;
+        } else {
+            C = R * factorAnticipado * ((1 - Math.pow(1 + ip, -np)) / ip);
+            M = R * factorAnticipado * ((Math.pow(1 + ip, np) - 1) / ip);
+        }
+
+        const totalRentas = R * np;
+        const res = document.getElementById("res_u3_intro");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Anualidad ${tipo === "anticipada" ? "Anticipada" : "Ordinaria o Vencida"}</h3>
+            <p><b>Número de Pagos (np):</b> ${np.toFixed(0)} &nbsp;|&nbsp; <b>Tasa por Periodo (i/p):</b> ${(ip * 100).toFixed(4)}%</p>
+            <p><b>Valor Presente / Capital (C):</b> $${C.toFixed(2)} &nbsp;|&nbsp; <b>Monto Acumulado (M):</b> $${M.toFixed(2)}</p>
+        `;
+
+        renderVisual(
+            "vis_u3_intro",
+            `Flujos de Anualidad (${tipo === "anticipada" ? "Anticipada" : "Ordinaria o Vencida"})`,
+            [
+                { arriba: `Capital (C): $${C.toFixed(2)}`, abajo: "Inicio (t = 0)", tipo: "positivo" },
+                { arriba: `${np.toFixed(0)} rentas de $${R.toFixed(2)}`, abajo: `i/p = ${(ip * 100).toFixed(2)}%`, tipo: "" },
+                { arriba: `Monto (M): $${M.toFixed(2)}`, abajo: `Fin (${anios} años)`, tipo: "positivo" }
+            ],
+            [
+                { label: "Capital / VP (C)", valor: C, textoValor: `$${C.toFixed(2)}`, color: "#6366f1" },
+                { label: "Suma de Rentas", valor: totalRentas, textoValor: `$${totalRentas.toFixed(2)}`, color: "#ec4899" },
+                { label: "Monto Futuro (M)", valor: M, textoValor: `$${M.toFixed(2)}`, color: "#16a34a" }
+            ]
+        );
+    }
+
+    function marcarTarjetaU3(num) {
+        document.querySelectorAll("#semana-7 .tarjeta").forEach(el => el.classList.remove("seleccionada"));
+        const card = document.getElementById("card-u3-" + num);
+        if (card) card.classList.add("seleccionada");
+    }
+
+    function cerrarEjercicioU3() {
+        for (let idx = 1; idx <= 13; idx++) {
+            const res = document.getElementById("res_u3_" + idx);
+            const vis = document.getElementById("vis_u3_" + idx);
+            if (res) {
+                res.style.display = "none";
+                res.innerHTML = "";
+            }
+            if (vis) {
+                vis.style.display = "none";
+                vis.innerHTML = "";
+            }
+        }
+        const cont = document.getElementById("contenedor-u3");
+        if (cont) {
+            cont.innerHTML = "";
+            cont.style.display = "none";
+        }
+        document.querySelectorAll("#semana-7 .tarjeta").forEach(el => el.classList.remove("seleccionada"));
+    }
+
+    function mostrarEjercicioU3(num) {
+        cerrarEjercicioU3();
+        const cont = document.getElementById("contenedor-u3");
+        if (!cont) return;
+        marcarTarjetaU3(num);
+
+        const plantillas = {
+            1: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span>INMEDIATA • Ejercicio 1: Valor Futuro (F) y Valor Presente (P)</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p>Un trabajador deposita <strong>$300</strong> al final de cada mes durante <strong>5 años</strong> en una cuenta que paga <strong>9% anual capitalizable mensualmente</strong>. Calcule el monto acumulado (<em>F</em>) al final del plazo y el valor presente (<em>P</em>) equivalente.</p>
+                        <div class="inputs-row">
+                            <div><label>Renta Mensual (R $)</label><input id="u3_1_r" type="number" step="0.01" value="300"></div>
+                            <div><label>Tasa Nominal Anual (%)</label><input id="u3_1_j" type="number" step="0.01" value="9"></div>
+                            <div><label>Períodos/Año (m)</label><input id="u3_1_m" type="number" value="12"></div>
+                            <div><label>Años</label><input id="u3_1_anios" type="number" step="0.1" value="5"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_1()">Calcular resultados y grafica</button>
+                        <div id="res_u3_1" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_1" style="display:none;"></div>
+                    </div>
+                </div>`,
+            2: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span>INMEDIATA • Ejercicio 2: Pago Periódico (A) conociendo P</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p>Se compra un vehículo de <strong>$15,000</strong> que se financia a <strong>3 años</strong>, con pagos iguales al final de cada mes, a una tasa del <strong>12% anual capitalizable mensualmente</strong>. Calcule el valor de la cuota mensual (<em>A</em>).</p>
+                        <div class="inputs-row">
+                            <div><label>Valor Presente (P $)</label><input id="u3_2_p" type="number" step="0.01" value="15000"></div>
+                            <div><label>Tasa Nominal Anual (%)</label><input id="u3_2_j" type="number" step="0.01" value="12"></div>
+                            <div><label>Períodos/Año (m)</label><input id="u3_2_m" type="number" value="12"></div>
+                            <div><label>Años</label><input id="u3_2_anios" type="number" step="0.1" value="3"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_2()">Calcular resultados y grafica</button>
+                        <div id="res_u3_2" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_2" style="display:none;"></div>
+                    </div>
+                </div>`,
+            3: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span>DIFERIDA • Ejercicio 3: Anualidad Diferida (VP y VF)</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p>Una persona acuerda realizar <strong>12 pagos mensuales de $500</strong> cada uno. Comenzará a pagar después de <strong>3 meses de espera</strong>. La tasa de interés es del <strong>2% mensual</strong>. Calcule el valor presente de la anualidad diferida y el valor futuro al finalizar los 12 pagos.</p>
+                        <div class="inputs-row">
+                            <div><label>Cuota Periódica (R $)</label><input id="u3_3_r" type="number" step="0.01" value="500"></div>
+                            <div><label>Tasa Mensual (i %)</label><input id="u3_3_i" type="number" step="0.01" value="2"></div>
+                            <div><label>Número de Pagos (n)</label><input id="u3_3_n" type="number" value="12"></div>
+                            <div><label>Diferimiento (m meses)</label><input id="u3_3_m" type="number" value="3"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_3()">Calcular resultados y grafica</button>
+                        <div id="res_u3_3" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_3" style="display:none;"></div>
+                    </div>
+                </div>`,
+            4: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span>SIMPLE • Ejercicio 4: Anualidad Simple Vencida (Depósito Inicial)</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p>¿Cuál es el valor efectivo que se tiene que depositar hoy en una cuenta para poder realizar después de un mes, retiros de <strong>$500 mensuales</strong> durante <strong>3 años</strong>, si la tasa es del <strong>12% anual con capitalización mensual</strong>?</p>
+                        <div class="inputs-row">
+                            <div><label>Retiro Mensual (R $)</label><input id="u3_4_r" type="number" step="0.01" value="500"></div>
+                            <div><label>Tasa Nominal Anual (j %)</label><input id="u3_4_j" type="number" step="0.01" value="12"></div>
+                            <div><label>Períodos/Año (m)</label><input id="u3_4_m" type="number" value="12"></div>
+                            <div><label>Plazo (Años)</label><input id="u3_4_anios" type="number" step="0.1" value="3"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_4()">Calcular resultados y grafica</button>
+                        <div id="res_u3_4" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_4" style="display:none;"></div>
+                    </div>
+                </div>`,
+            5: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span>SIMPLE • Ejercicio 5: Anualidad Simple Anticipada (Monto F)</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p>Un estudiante de la FEN percibe un sueldo de <strong>$350 mensuales</strong>, ahorra el <strong>10% ($35)</strong> y los deposita en forma <strong>anticipada</strong> durante <strong>4 años</strong> en una libreta con interés efectivo anual del <strong>4%</strong>. ¿Cuál será el monto al cabo de 4 años?</p>
+                        <div class="inputs-row">
+                            <div><label>Sueldo Mensual ($)</label><input id="u3_5_sueldo" type="number" step="0.01" value="350"></div>
+                            <div><label>% Ahorro</label><input id="u3_5_pct" type="number" step="0.1" value="10"></div>
+                            <div><label>TEA (%)</label><input id="u3_5_tea" type="number" step="0.01" value="4"></div>
+                            <div><label>Años</label><input id="u3_5_anios" type="number" step="0.1" value="4"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_5()">Calcular resultados y grafica</button>
+                        <div id="res_u3_5" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_5" style="display:none;"></div>
+                    </div>
+                </div>`,
+            6: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span>PERPETUA • Ejercicio 6: Perpetuidad Trimestral (VP = R / i)</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p>Una acción paga <strong>$2,500</strong> cada trimestre de forma indefinida con una tasa de interés del <strong>3% trimestral</strong>.</p>
+                        <div class="inputs-row">
+                            <div><label>Pago Periódico (R $)</label><input id="u3_6_r" type="number" step="0.01" value="2500"></div>
+                            <div><label>Tasa Trimestral (i %)</label><input id="u3_6_i" type="number" step="0.01" value="3"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_6()">Calcular resultados y grafica</button>
+                        <div id="res_u3_6" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_6" style="display:none;"></div>
+                    </div>
+                </div>`,
+            7: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span>PERPETUA • Ejercicio 7: Perpetuidad Anual (VP = R / i)</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p>Una inversión paga <strong>$1,000</strong> al final de cada año indefinidamente a una tasa anual del <strong>5%</strong>.</p>
+                        <div class="inputs-row">
+                            <div><label>Pago Periódico (R $)</label><input id="u3_7_r" type="number" step="0.01" value="1000"></div>
+                            <div><label>Tasa Anual (i %)</label><input id="u3_7_i" type="number" step="0.01" value="5"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_7()">Calcular resultados y grafica</button>
+                        <div id="res_u3_7" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_7" style="display:none;"></div>
+                    </div>
+                </div>`,
+            8: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span>PERPETUA • Ejercicio 8: Cuota de Fondo Perpetuo (A = VP × i)</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p>Quieres generar un fondo perpetuo de <strong>$2,500</strong> con una tasa anual del <strong>6%</strong>. Calcule el pago o cuota anual (<em>A</em>).</p>
+                        <div class="inputs-row">
+                            <div><label>Valor Presente (VP $)</label><input id="u3_8_vp" type="number" step="0.01" value="2500"></div>
+                            <div><label>Tasa Anual (i %)</label><input id="u3_8_i" type="number" step="0.01" value="6"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_8()">Calcular resultados y grafica</button>
+                        <div id="res_u3_8" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_8" style="display:none;"></div>
+                    </div>
+                </div>`,
+            9: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span>PERPETUA • Ejercicio 9: Perpetuidad Diferida</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p>Renta mensual perpetua de <strong>$3,000,000</strong> diferida <strong>24 meses</strong> con tasa mensual del <strong>2.5%</strong>. Calcule el VP en el Mes 24 y el VP hoy (Mes 0).</p>
+                        <div class="inputs-row">
+                            <div><label>Pago Mensual (R $)</label><input id="u3_9_r" type="number" step="0.01" value="3000000"></div>
+                            <div><label>Tasa Mensual (i %)</label><input id="u3_9_i" type="number" step="0.01" value="2.5"></div>
+                            <div><label>Meses Diferimiento (n)</label><input id="u3_9_n" type="number" value="24"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_9()">Calcular resultados y grafica</button>
+                        <div id="res_u3_9" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_9" style="display:none;"></div>
+                    </div>
+                </div>`,
+            10: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span> RENTAS EQUIVALENTES • Ejercicio 10: Mensual a Trimestral (VA)</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p>Pagos mensuales vencidos de <strong>$500</strong> por <strong>24 meses</strong>; tasa nominal anual <strong>12% capitalizable mensualmente</strong>. Se busca renta trimestral vencida por <strong>8 trimestres</strong>.</p>
+                        <div class="inputs-row">
+                            <div><label>Renta Mensual ($)</label><input id="u3_10_rm" type="number" step="0.01" value="500"></div>
+                            <div><label>Tasa Nominal Anual (%)</label><input id="u3_10_j" type="number" step="0.01" value="12"></div>
+                            <div><label>Meses Total</label><input id="u3_10_nm" type="number" value="24"></div>
+                            <div><label>Trimestres</label><input id="u3_10_nt" type="number" value="8"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_10()">Calcular resultados y grafica</button>
+                        <div id="res_u3_10" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_10" style="display:none;"></div>
+                    </div>
+                </div>`,
+            11: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span> RENTAS EQUIVALENTES • Ejercicio 11: Anual a Mensual (Refinanciamiento)</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p><strong>Cuatro pagos anuales vencidos de $3,600</strong> refinanciados a <strong>48 pagos mensuales vencidos</strong>. <strong>TEA del 10%</strong>.</p>
+                        <div class="inputs-row">
+                            <div><label>Cuota Anual ($)</label><input id="u3_11_ra" type="number" step="0.01" value="3600"></div>
+                            <div><label>TEA (%)</label><input id="u3_11_tea" type="number" step="0.01" value="10"></div>
+                            <div><label>Años</label><input id="u3_11_na" type="number" value="4"></div>
+                            <div><label>Meses Totales</label><input id="u3_11_nm" type="number" value="48"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_11()">Calcular resultados y grafica</button>
+                        <div id="res_u3_11" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_11" style="display:none;"></div>
+                    </div>
+                </div>`,
+            12: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span>G10 RENTAS EQUIVALENTES • Ejercicio 12: Semestral a Mensual (VF)</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p>Depósitos semestrales vencidos de <strong>$1,800</strong> por <strong>3 años</strong> al <strong>9% nominal anual capitalizable semestralmente</strong>. Se busca depósito mensual vencido equivalente por valor futuro.</p>
+                        <div class="inputs-row">
+                            <div><label>Depósito Semestral ($)</label><input id="u3_12_rs" type="number" step="0.01" value="1800"></div>
+                            <div><label>Tasa Nominal Anual (%)</label><input id="u3_12_j" type="number" step="0.01" value="9"></div>
+                            <div><label>Años</label><input id="u3_12_anios" type="number" value="3"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_12()">Calcular resultados y grafica</button>
+                        <div id="res_u3_12" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_12" style="display:none;"></div>
+                    </div>
+                </div>`,
+            13: `
+                <div class="calc">
+                    <div class="calc-header">
+                        <span>G10 RENTAS EQUIVALENTES • Ejercicio 13: Anticipada a Vencida</span>
+                        <button type="button" class="btn-cerrar" onclick="cerrarEjercicioU3()">✕ Cerrar</button>
+                    </div>
+                    <div class="calc-body">
+                        <h3>Enunciado</h3>
+                        <p>Arrendamiento mensual de <strong>$1,200</strong> pagado anticipadamente durante <strong>12 meses</strong>; tasa efectiva mensual <strong>1.5%</strong>. Convertir a renta vencida equivalente.</p>
+                        <div class="inputs-row">
+                            <div><label>Renta Anticipada ($)</label><input id="u3_13_rant" type="number" step="0.01" value="1200"></div>
+                            <div><label>Tasa Mensual (%)</label><input id="u3_13_i" type="number" step="0.01" value="1.5"></div>
+                            <div><label>Número Pagos (n)</label><input id="u3_13_n" type="number" value="12"></div>
+                        </div>
+                        <button type="button" class="btn-resolver" onclick="resolverU3_13()">Calcular resultados y grafica</button>
+                        <div id="res_u3_13" class="resultado" style="display:none;"></div>
+                        <div id="vis_u3_13" style="display:none;"></div>
+                    </div>
+                </div>`
+        };
+
+        if (plantillas[num]) {
+            cont.style.display = "block";
+            cont.innerHTML = plantillas[num];
+            cont.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+    }
+
+    function resolverU3_1() {
+        const R = parseFloat(document.getElementById("u3_1_r").value) || 0;
+        const j = (parseFloat(document.getElementById("u3_1_j").value) || 0) / 100;
+        const m = parseFloat(document.getElementById("u3_1_m").value) || 12;
+        const anios = parseFloat(document.getElementById("u3_1_anios").value) || 0;
+
+        const i = j / m;
+        const n = anios * m;
+        const F = R * ((Math.pow(1 + i, n) - 1) / i);
+        const P = R * ((1 - Math.pow(1 + i, -n)) / i);
+        const totalDep = R * n;
+        const intereses = F - totalDep;
+
+        const res = document.getElementById("res_u3_1");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 1 (INMEDIATA)</h3>
+            <p><b>Monto Acumulado (F):</b> $${F.toFixed(2)} &nbsp;|&nbsp; <b>Valor Presente (P):</b> $${P.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>i = ${(j*100).toFixed(2)}% / ${m} = ${(i*100).toFixed(4)}%</code> &nbsp;|&nbsp; <code>n = ${anios} × ${m} = ${n} meses</code></li>
+                    <li><code>F = ${R} × [((1 + ${i.toFixed(4)})^${n} − 1) / ${i.toFixed(4)}] = $${F.toFixed(2)}</code></li>
+                    <li><code>P = ${R} × [(1 − (1 + ${i.toFixed(4)})^-${n}) / ${i.toFixed(4)}] = $${P.toFixed(2)}</code></li>
+                    <li>Total depositado: <code>$${totalDep.toFixed(2)}</code> | Intereses ganados: <code>$${intereses.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_1", "Gráfica Individual — Ejercicio 1: Anualidad Inmediata", [
+            { arriba: `P: $${P.toFixed(2)}`, abajo: "Mes 0", tipo: "positivo" },
+            { arriba: `${n} × $${R.toFixed(2)}`, abajo: `i = ${(i*100).toFixed(2)}%`, tipo: "" },
+            { arriba: `F: $${F.toFixed(2)}`, abajo: `Mes ${n}`, tipo: "positivo" }
+        ], [
+            { label: "Valor Presente (P)", valor: P, textoValor: `$${P.toFixed(2)}`, color: "#6366f1" },
+            { label: "Total Depositado", valor: totalDep, textoValor: `$${totalDep.toFixed(2)}`, color: "#a855f7" },
+            { label: "Intereses Ganados", valor: intereses, textoValor: `$${intereses.toFixed(2)}`, color: "#ec4899" },
+            { label: "Valor Futuro (F)", valor: F, textoValor: `$${F.toFixed(2)}`, color: "#16a34a" }
+        ]);
+    }
+
+    function resolverU3_2() {
+        const P = parseFloat(document.getElementById("u3_2_p").value) || 0;
+        const j = (parseFloat(document.getElementById("u3_2_j").value) || 0) / 100;
+        const m = parseFloat(document.getElementById("u3_2_m").value) || 12;
+        const anios = parseFloat(document.getElementById("u3_2_anios").value) || 0;
+
+        const i = j / m;
+        const n = anios * m;
+        const A = P * (i / (1 - Math.pow(1 + i, -n)));
+        const totalPagado = A * n;
+        const intereses = totalPagado - P;
+
+        const res = document.getElementById("res_u3_2");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 2 (INMEDIATA)</h3>
+            <p><b>Cuota Mensual (A):</b> $${A.toFixed(2)} &nbsp;|&nbsp; <b>Total Pagado:</b> $${totalPagado.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>i = ${(j*100).toFixed(2)}% / ${m} = ${(i*100).toFixed(2)}%</code> &nbsp;|&nbsp; <code>n = ${anios} × ${m} = ${n} meses</code></li>
+                    <li><code>A = ${P} × [${i.toFixed(4)} / (1 − (1 + ${i.toFixed(4)})^-${n})] = $${A.toFixed(2)}</code></li>
+                    <li>Intereses pagados: <code>$${totalPagado.toFixed(2)} − $${P.toFixed(2)} = $${intereses.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_2", "Gráfica Individual — Ejercicio 2: Cuota Mensual", [
+            { arriba: `P: +$${P.toFixed(2)}`, abajo: "Mes 0", tipo: "positivo" },
+            { arriba: `A: -$${A.toFixed(2)}/mes`, abajo: `${n} cuotas`, tipo: "negativo" },
+            { arriba: "Saldo $0", abajo: `Mes ${n}`, tipo: "" }
+        ], [
+            { label: "Capital (P)", valor: P, textoValor: `$${P.toFixed(2)}`, color: "#6366f1" },
+            { label: "Intereses", valor: intereses, textoValor: `$${intereses.toFixed(2)}`, color: "#dc2626" },
+            { label: "Total Pagado", valor: totalPagado, textoValor: `$${totalPagado.toFixed(2)}`, color: "#16a34a" }
+        ]);
+    }
+
+    function resolverU3_3() {
+        const R = parseFloat(document.getElementById("u3_3_r").value) || 0;
+        const i = (parseFloat(document.getElementById("u3_3_i").value) || 0) / 100;
+        const n = parseFloat(document.getElementById("u3_3_n").value) || 0;
+        const m = parseFloat(document.getElementById("u3_3_m").value) || 0;
+
+        const vpM = R * ((1 - Math.pow(1 + i, -n)) / i);
+        const vp0 = vpM * Math.pow(1 + i, -m);
+        const vf = R * ((Math.pow(1 + i, n) - 1) / i);
+        const nominal = R * n;
+
+        const res = document.getElementById("res_u3_3");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 3 (DIFERIDA)</h3>
+            <p><b>Valor Presente Hoy (VP):</b> $${vp0.toFixed(2)} &nbsp;|&nbsp; <b>Valor Futuro (VF):</b> $${vf.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>VP_${m} = ${R} × [(1 − (1 + ${i})^-${n}) / ${i}] = $${vpM.toFixed(2)}</code></li>
+                    <li><code>VP_0 = ${vpM.toFixed(2)} × (1 + ${i})^-${m} = $${vp0.toFixed(2)}</code></li>
+                    <li><code>VF = ${R} × [((1 + ${i})^${n} − 1) / ${i}] = $${vf.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_3", "Gráfica Individual — Ejercicio 3: Anualidad Diferida", [
+            { arriba: `VP Hoy: $${vp0.toFixed(2)}`, abajo: "Mes 0", tipo: "positivo" },
+            { arriba: `Espera ${m}m`, abajo: `Mes ${m}: $${vpM.toFixed(2)}`, tipo: "" },
+            { arriba: `${n} × $${R.toFixed(2)}`, abajo: `Mes ${m+1}–${m+n}`, tipo: "negativo" },
+            { arriba: `VF: $${vf.toFixed(2)}`, abajo: `Mes ${m+n}`, tipo: "positivo" }
+        ], [
+            { label: "VP Hoy (Mes 0)", valor: vp0, textoValor: `$${vp0.toFixed(2)}`, color: "#6366f1" },
+            { label: `VP en Mes ${m}`, valor: vpM, textoValor: `$${vpM.toFixed(2)}`, color: "#a855f7" },
+            { label: "Total Nominal", valor: nominal, textoValor: `$${nominal.toFixed(2)}`, color: "#ec4899" },
+            { label: "Valor Futuro (VF)", valor: vf, textoValor: `$${vf.toFixed(2)}`, color: "#16a34a" }
+        ]);
+    }
+
+    function resolverU3_4() {
+        const R = parseFloat(document.getElementById("u3_4_r").value) || 0;
+        const j = (parseFloat(document.getElementById("u3_4_j").value) || 0) / 100;
+        const m = parseFloat(document.getElementById("u3_4_m").value) || 12;
+        const anios = parseFloat(document.getElementById("u3_4_anios").value) || 0;
+
+        const i = j / m;
+        const n = anios * m;
+        const vp = R * ((1 - Math.pow(1 + i, -n)) / i);
+        const totalRet = R * n;
+        const intereses = totalRet - vp;
+
+        const res = document.getElementById("res_u3_4");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 4 (SIMPLE)</h3>
+            <p><b>Depósito Hoy (VP o C):</b> $${vp.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>i = ${(j*100).toFixed(2)}% / ${m} = ${(i*100).toFixed(2)}%</code> &nbsp;|&nbsp; <code>n = ${anios} × ${m} = ${n} meses</code></li>
+                    <li><code>VP = ${R} × [(1 − (1 + ${i.toFixed(2)})^-${n}) / ${i.toFixed(2)}] = $${vp.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_4", "Gráfica Individual — Ejercicio 4: Depósito para Retiros", [
+            { arriba: `Depósito: -$${vp.toFixed(2)}`, abajo: "Mes 0", tipo: "negativo" },
+            { arriba: `Retiros: +$${R.toFixed(2)}/mes`, abajo: `Mes 1–${n}`, tipo: "positivo" },
+            { arriba: "Saldo $0", abajo: `Mes ${n}`, tipo: "" }
+        ], [
+            { label: "Depósito Inicial", valor: vp, textoValor: `$${vp.toFixed(2)}`, color: "#6366f1" },
+            { label: "Intereses", valor: intereses, textoValor: `$${intereses.toFixed(2)}`, color: "#a855f7" },
+            { label: "Total Retirado", valor: totalRet, textoValor: `$${totalRet.toFixed(2)}`, color: "#16a34a" }
+        ]);
+    }
+
+    function resolverU3_5() {
+        const sueldo = parseFloat(document.getElementById("u3_5_sueldo").value) || 0;
+        const pct = (parseFloat(document.getElementById("u3_5_pct").value) || 0) / 100;
+        const tea = (parseFloat(document.getElementById("u3_5_tea").value) || 0) / 100;
+        const anios = parseFloat(document.getElementById("u3_5_anios").value) || 0;
+
+        const R = sueldo * pct;
+        const n = anios * 12;
+        const im = Math.pow(1 + tea, 1 / 12) - 1;
+        const F = R * ((Math.pow(1 + im, n) - 1) / im) * (1 + im);
+        const aportado = R * n;
+        const intereses = F - aportado;
+
+        const res = document.getElementById("res_u3_5");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 5 (SIMPLE)</h3>
+            <p><b>Renta Anticipada (R):</b> $${R.toFixed(2)} &nbsp;|&nbsp; <b>Monto Final (F):</b> $${F.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>R = ${(pct*100).toFixed(0)}% × $${sueldo.toFixed(2)} = $${R.toFixed(2)}</code> anticipados por <code>n = ${n}</code> meses</li>
+                    <li><code>i_m = (1 + ${tea})^(1/12) − 1 = ${(im*100).toFixed(4)}% (${im.toFixed(6)})</code></li>
+                    <li><code>F = ${R.toFixed(2)} × [((1 + ${im.toFixed(6)})^${n} − 1) / ${im.toFixed(6)}] × (1 + ${im.toFixed(6)}) = $${F.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_5", "Gráfica Individual — Ejercicio 5: Ahorro Anticipado", [
+            { arriba: `1er Ahorro: $${R.toFixed(2)}`, abajo: "Mes 0", tipo: "positivo" },
+            { arriba: `Último: $${R.toFixed(2)}`, abajo: `Mes ${n-1}`, tipo: "positivo" },
+            { arriba: `Monto: $${F.toFixed(2)}`, abajo: `Mes ${n}`, tipo: "positivo" }
+        ], [
+            { label: "Total Aportado", valor: aportado, textoValor: `$${aportado.toFixed(2)}`, color: "#6366f1" },
+            { label: "Intereses", valor: intereses, textoValor: `$${intereses.toFixed(2)}`, color: "#ec4899" },
+            { label: "Monto Final (F)", valor: F, textoValor: `$${F.toFixed(2)}`, color: "#16a34a" }
+        ]);
+    }
+
+    function resolverU3_6() {
+        const R = parseFloat(document.getElementById("u3_6_r").value) || 0;
+        const i = (parseFloat(document.getElementById("u3_6_i").value) || 0) / 100;
+        const vp = i !== 0 ? R / i : 0;
+
+        const res = document.getElementById("res_u3_6");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 6 (PERPETUA)</h3>
+            <p><b>Valor Presente (VP):</b> $${vp.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>VP = R / i = ${R} / ${i} = $${vp.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_6", "Gráfica Individual — Ejercicio 6: Acción Trimestral", [
+            { arriba: `VP: $${vp.toFixed(2)}`, abajo: "Trim. 0", tipo: "positivo" },
+            { arriba: `+$${R.toFixed(2)}`, abajo: "Trim. 1", tipo: "positivo" },
+            { arriba: `+$${R.toFixed(2)} ... ∞`, abajo: "Indefinido", tipo: "positivo" }
+        ], [
+            { label: "Renta Trimestral", valor: R, textoValor: `$${R.toFixed(2)}`, color: "#a855f7" },
+            { label: "Valor Presente", valor: vp, textoValor: `$${vp.toFixed(2)}`, color: "#16a34a" }
+        ]);
+    }
+
+    function resolverU3_7() {
+        const R = parseFloat(document.getElementById("u3_7_r").value) || 0;
+        const i = (parseFloat(document.getElementById("u3_7_i").value) || 0) / 100;
+        const vp = i !== 0 ? R / i : 0;
+
+        const res = document.getElementById("res_u3_7");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 7 (PERPETUA)</h3>
+            <p><b>Valor Presente (VP):</b> $${vp.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>VP = R / i = ${R} / ${i} = $${vp.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_7", "Gráfica Individual — Ejercicio 7: Inversión Anual", [
+            { arriba: `VP: $${vp.toFixed(2)}`, abajo: "Año 0", tipo: "positivo" },
+            { arriba: `+$${R.toFixed(2)}`, abajo: "Año 1", tipo: "positivo" },
+            { arriba: `+$${R.toFixed(2)} ... ∞`, abajo: "Perpetuo", tipo: "positivo" }
+        ], [
+            { label: "Pago Anual", valor: R, textoValor: `$${R.toFixed(2)}`, color: "#6366f1" },
+            { label: "Valor Presente", valor: vp, textoValor: `$${vp.toFixed(2)}`, color: "#16a34a" }
+        ]);
+    }
+
+    function resolverU3_8() {
+        const vp = parseFloat(document.getElementById("u3_8_vp").value) || 0;
+        const i = (parseFloat(document.getElementById("u3_8_i").value) || 0) / 100;
+        const A = vp * i;
+
+        const res = document.getElementById("res_u3_8");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 8 (PERPETUA)</h3>
+            <p><b>Pago o Cuota Anual (A):</b> $${A.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>A = VP × i = ${vp} × ${i} = $${A.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_8", "Gráfica Individual — Ejercicio 8: Fondo Perpetuo", [
+            { arriba: `VP: $${vp.toFixed(2)}`, abajo: "Año 0", tipo: "positivo" },
+            { arriba: `A: $${A.toFixed(2)}`, abajo: "Año 1", tipo: "positivo" },
+            { arriba: `A: $${A.toFixed(2)} ... ∞`, abajo: "Perpetuo", tipo: "positivo" }
+        ], [
+            { label: "Cuota Anual (A)", valor: A, textoValor: `$${A.toFixed(2)}`, color: "#ec4899" },
+            { label: "Fondo (VP)", valor: vp, textoValor: `$${vp.toFixed(2)}`, color: "#6366f1" }
+        ]);
+    }
+
+    function resolverU3_9() {
+        const R = parseFloat(document.getElementById("u3_9_r").value) || 0;
+        const i = (parseFloat(document.getElementById("u3_9_i").value) || 0) / 100;
+        const n = parseFloat(document.getElementById("u3_9_n").value) || 0;
+
+        const vp24 = i !== 0 ? R / i : 0;
+        const vp0 = vp24 * Math.pow(1 + i, -n);
+
+        const res = document.getElementById("res_u3_9");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 9 (PERPETUA)</h3>
+            <p><b>VP en el Mes ${n}:</b> $${vp24.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})} &nbsp;|&nbsp; <b>VP Hoy (Mes 0):</b> $${vp0.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>VP_${n} = R / i = ${R.toLocaleString('en-US')} / ${i} = $${vp24.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}</code></li>
+                    <li><code>VP_0 = ${vp24.toFixed(2)} × (1 + ${i})^-${n} = $${vp0.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_9", "Gráfica Individual — Ejercicio 9: Perpetuidad Diferida", [
+            { arriba: `VP Hoy: $${vp0.toLocaleString('en-US', {maximumFractionDigits:0})}`, abajo: "Mes 0", tipo: "positivo" },
+            { arriba: `Diferido ${n}m`, abajo: `Mes ${n}: $${vp24.toLocaleString('en-US', {maximumFractionDigits:0})}`, tipo: "" },
+            { arriba: `R: $${R.toLocaleString('en-US')}`, abajo: `Mes ${n+1} → ∞`, tipo: "positivo" }
+        ], [
+            { label: "Pago Mensual (R)", valor: R, textoValor: `$${R.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`, color: "#ec4899" },
+            { label: "VP Hoy (Mes 0)", valor: vp0, textoValor: `$${vp0.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`, color: "#6366f1" },
+            { label: `VP en Mes ${n}`, valor: vp24, textoValor: `$${vp24.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})}`, color: "#16a34a" }
+        ]);
+    }
+
+    function resolverU3_10() {
+        const rm = parseFloat(document.getElementById("u3_10_rm").value) || 0;
+        const j = (parseFloat(document.getElementById("u3_10_j").value) || 0) / 100;
+        const nm = parseFloat(document.getElementById("u3_10_nm").value) || 24;
+        const nt = parseFloat(document.getElementById("u3_10_nt").value) || 8;
+
+        const im = j / 12;
+        const va = rm * ((1 - Math.pow(1 + im, -nm)) / im);
+        const it = Math.pow(1 + im, 3) - 1;
+        const rt = va * (it / (1 - Math.pow(1 + it, -nt)));
+
+        const res = document.getElementById("res_u3_10");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 10 (Rentas Equivalentes)</h3>
+            <p><b>VA Original:</b> $${va.toFixed(2)} &nbsp;|&nbsp; <b>Tasa Trimestral:</b> ${(it*100).toFixed(4)}% &nbsp;|&nbsp; <b>Renta Trimestral Equivalente:</b> $${rt.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>i_m = ${(j*100).toFixed(2)}% / 12 = ${(im*100).toFixed(2)}%</code> → <code>VA = $${va.toFixed(2)}</code></li>
+                    <li><code>i_t = (1 + ${im.toFixed(4)})³ − 1 = ${(it*100).toFixed(4)}%</code></li>
+                    <li><code>R_t = ${va.toFixed(2)} × [${it.toFixed(6)} / (1 − (1 + ${it.toFixed(6)})^-${nt})] = $${rt.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_10", "Gráfica Individual — Ejercicio 10: Mensual a Trimestral", [
+            { arriba: `VA: $${va.toFixed(2)}`, abajo: "t = 0", tipo: "positivo" },
+            { arriba: `${nm} × $${rm.toFixed(2)}/mes`, abajo: `i_m ${(im*100).toFixed(2)}%`, tipo: "" },
+            { arriba: `${nt} × $${rt.toFixed(2)}/trim`, abajo: `i_t ${(it*100).toFixed(2)}%`, tipo: "positivo" }
+        ], [
+            { label: "Renta Mensual", valor: rm, textoValor: `$${rm.toFixed(2)}`, color: "#6366f1" },
+            { label: "Renta Trimestral", valor: rt, textoValor: `$${rt.toFixed(2)}`, color: "#16a34a" },
+            { label: "Valor Actual (VA)", valor: va, textoValor: `$${va.toFixed(2)}`, color: "#a855f7" }
+        ]);
+    }
+
+    function resolverU3_11() {
+        const ra = parseFloat(document.getElementById("u3_11_ra").value) || 0;
+        const tea = (parseFloat(document.getElementById("u3_11_tea").value) || 0) / 100;
+        const na = parseFloat(document.getElementById("u3_11_na").value) || 4;
+        const nm = parseFloat(document.getElementById("u3_11_nm").value) || 48;
+
+        const va = ra * ((1 - Math.pow(1 + tea, -na)) / tea);
+        const im = Math.pow(1 + tea, 1 / 12) - 1;
+        const rm = va * (im / (1 - Math.pow(1 + im, -nm)));
+
+        const res = document.getElementById("res_u3_11");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 11 ( Rentas Equivalentes)</h3>
+            <p><b>VA Deuda:</b> $${va.toFixed(2)} &nbsp;|&nbsp; <b>Tasa Mensual:</b> ${(im*100).toFixed(4)}% &nbsp;|&nbsp; <b>Cuota Mensual Equivalente:</b> $${rm.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>VA = ${ra} × [(1 − (1 + ${tea})^-${na}) / ${tea}] = $${va.toFixed(2)}</code></li>
+                    <li><code>i_m = (1 + ${tea})^(1/12) − 1 = ${(im*100).toFixed(4)}%</code></li>
+                    <li><code>R_m = ${va.toFixed(2)} × [${im.toFixed(6)} / (1 − (1 + ${im.toFixed(6)})^-${nm})] = $${rm.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_11", "Gráfica Individual — Ejercicio 11: Anual a Mensual", [
+            { arriba: `VA: $${va.toFixed(2)}`, abajo: "t = 0", tipo: "positivo" },
+            { arriba: `${na} × $${ra.toFixed(2)}/año`, abajo: `TEA ${(tea*100).toFixed(1)}%`, tipo: "negativo" },
+            { arriba: `${nm} × $${rm.toFixed(2)}/mes`, abajo: `i_m ${(im*100).toFixed(2)}%`, tipo: "positivo" }
+        ], [
+            { label: "Cuota Mensual", valor: rm, textoValor: `$${rm.toFixed(2)}`, color: "#16a34a" },
+            { label: "Cuota Anual", valor: ra, textoValor: `$${ra.toFixed(2)}`, color: "#6366f1" },
+            { label: "VA Deuda", valor: va, textoValor: `$${va.toFixed(2)}`, color: "#a855f7" }
+        ]);
+    }
+
+    function resolverU3_12() {
+        const rs = parseFloat(document.getElementById("u3_12_rs").value) || 0;
+        const j = (parseFloat(document.getElementById("u3_12_j").value) || 0) / 100;
+        const anios = parseFloat(document.getElementById("u3_12_anios").value) || 3;
+
+        const is = j / 2;
+        const ns = anios * 2;
+        const nm = anios * 12;
+        const vf = rs * ((Math.pow(1 + is, ns) - 1) / is);
+        const im = Math.pow(1 + is, 1 / 6) - 1;
+        const rm = vf * (im / (Math.pow(1 + im, nm) - 1));
+
+        const res = document.getElementById("res_u3_12");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 12 ( Rentas Equivalentes)</h3>
+            <p><b>VF Objetivo:</b> $${vf.toFixed(2)} &nbsp;|&nbsp; <b>Tasa Mensual:</b> ${(im*100).toFixed(4)}% &nbsp;|&nbsp; <b>Depósito Mensual Equivalente:</b> $${rm.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>i_s = ${(j*100).toFixed(2)}% / 2 = ${(is*100).toFixed(2)}%</code> → <code>VF = $${vf.toFixed(2)}</code></li>
+                    <li><code>i_m = (1 + ${is})^(1/6) − 1 = ${(im*100).toFixed(4)}%</code></li>
+                    <li><code>R_m = ${vf.toFixed(2)} × [${im.toFixed(6)} / ((1 + ${im.toFixed(6)})^${nm} − 1)] = $${rm.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_12", "Gráfica Individual — Ejercicio 12: Semestral a Mensual (VF)", [
+            { arriba: "Inicio", abajo: "Año 0", tipo: "" },
+            { arriba: `${ns} × $${rs.toFixed(2)}/sem`, abajo: `i_s ${(is*100).toFixed(2)}%`, tipo: "positivo" },
+            { arriba: `${nm} × $${rm.toFixed(2)}/mes`, abajo: `i_m ${(im*100).toFixed(2)}%`, tipo: "positivo" },
+            { arriba: `VF: $${vf.toFixed(2)}`, abajo: `Año ${anios}`, tipo: "positivo" }
+        ], [
+            { label: "Depósito Mensual", valor: rm, textoValor: `$${rm.toFixed(2)}`, color: "#16a34a" },
+            { label: "Depósito Semestral", valor: rs, textoValor: `$${rs.toFixed(2)}`, color: "#6366f1" },
+            { label: "Valor Futuro (VF)", valor: vf, textoValor: `$${vf.toFixed(2)}`, color: "#a855f7" }
+        ]);
+    }
+
+    function resolverU3_13() {
+        const rant = parseFloat(document.getElementById("u3_13_rant").value) || 0;
+        const i = (parseFloat(document.getElementById("u3_13_i").value) || 0) / 100;
+        const n = parseFloat(document.getElementById("u3_13_n").value) || 12;
+
+        const vaAnt = rant * ((1 - Math.pow(1 + i, -n)) / i) * (1 + i);
+        const rvenc = vaAnt * (i / (1 - Math.pow(1 + i, -n)));
+        const comp = rant * (1 + i);
+
+        const res = document.getElementById("res_u3_13");
+        res.style.display = "block";
+        res.innerHTML = `
+            <h3>Resultados — Ejercicio 13 ( Rentas Equivalentes)</h3>
+            <p><b>VA Anticipada:</b> $${vaAnt.toFixed(2)} &nbsp;|&nbsp; <b>Renta Vencida Equivalente:</b> $${rvenc.toFixed(2)}</p>
+            <div class="proceso-pasos">
+                <h4>Proceso Matemático</h4>
+                <ol>
+                    <li><code>VA_ant = ${rant} × [(1 − (1 + ${i})^-${n}) / ${i}] × (1 + ${i}) = $${vaAnt.toFixed(2)}</code></li>
+                    <li><code>R_venc = ${vaAnt.toFixed(2)} × [${i} / (1 − (1 + ${i})^-${n})] = $${rvenc.toFixed(2)}</code></li>
+                    <li>Comprobación directa: <code>R_ant × (1 + i) = ${rant} × (1 + ${i}) = $${comp.toFixed(2)}</code></li>
+                </ol>
+            </div>
+        `;
+        renderVisual("vis_u3_13", "Gráfica Individual — Ejercicio 13: Anticipada a Vencida", [
+            { arriba: `VA: $${vaAnt.toFixed(2)}`, abajo: "Mes 0", tipo: "positivo" },
+            { arriba: `Anticipada: $${rant.toFixed(2)}`, abajo: "Inicio mes", tipo: "negativo" },
+            { arriba: `Vencida: $${rvenc.toFixed(2)}`, abajo: "Fin mes", tipo: "positivo" }
+        ], [
+            { label: "Renta Anticipada", valor: rant, textoValor: `$${rant.toFixed(2)}`, color: "#6366f1" },
+            { label: "Renta Vencida Eq.", valor: rvenc, textoValor: `$${rvenc.toFixed(2)}`, color: "#16a34a" },
+            { label: "Valor Actual (VA)", valor: vaAnt, textoValor: `$${vaAnt.toFixed(2)}`, color: "#a855f7" }
+        ]);
+    }
+</script>
+
+</body>
+</html>
